@@ -1,0 +1,7 @@
+.card__actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.card__details { font-size: 1.4rem; }
+.card__details summary { width: fit-content; color: var(--clay); cursor: pointer; }
+.card__details[open] .card__tags { margin-top: .8rem; }
+@media (max-width: 480px) {
+  .card__footer { align-items: start; flex-direction: column; }
+}

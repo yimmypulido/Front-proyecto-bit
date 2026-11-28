@@ -1,0 +1,24 @@
+/* Usuarios — los estilos (.page-head, .price-table*, .notice, .empty-state)
+   ya viven en el styles.css global. Aquí solo se agrega la insignia de rol. */
+
+.user-role {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.8rem;
+  padding: 0.3rem 0.9rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--clay);
+  background: rgba(210, 105, 30, 0.12);
+  border: 1px solid rgba(210, 105, 30, 0.24);
+  border-radius: var(--radius-pill);
+  vertical-align: middle;
+}
+
+.user-role--admin {
+  color: var(--cream);
+  background: var(--ember);
+  border-color: var(--ember);
+}

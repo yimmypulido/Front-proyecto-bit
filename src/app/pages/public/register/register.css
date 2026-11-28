@@ -1,0 +1,6 @@
+.account-cover {
+  background: #efdec5 url("/img/gallina-grabado.webp") center / min(75%,32rem) auto no-repeat;
+}
+@media (max-width: 700px) {
+  .account-cover { background-size: auto 90%; }
+}

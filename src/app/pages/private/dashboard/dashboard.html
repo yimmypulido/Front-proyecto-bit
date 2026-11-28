@@ -1,0 +1,104 @@
+<!-- ============================ PAGE HEADER ============================ -->
+<section class="page-head page-head--panel">
+  <div class="container">
+    <p class="eyebrow">Panel privado</p>
+    <h1 class="section-title">Panel de la tienda</h1>
+    <p class="section-lead">
+      Administra el catálogo y revisa los usuarios registrados de la tienda.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ ACCESOS ============================ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="info-grid">
+      <a class="info-card" routerLink="/createProducts" data-reveal appReveal>
+        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#plus"></use></svg></span>
+        <h2 class="info-card__title">Crear producto</h2>
+        <p class="info-card__text">
+          Agrega un nuevo manjar al catálogo: nombre, precio, categoría e
+          imagen.
+        </p>
+      </a>
+
+      <a class="info-card" routerLink="/allUsers" data-reveal appReveal style="--reveal-delay: 120ms">
+        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#people"></use></svg></span>
+        <h2 class="info-card__title">Ver usuarios</h2>
+        <p class="info-card__text">
+          Lista las cuentas registradas y revisa su rol (usuario o admin).
+        </p>
+      </a>
+
+      <a class="info-card" routerLink="/manjares" data-reveal appReveal style="--reveal-delay: 240ms">
+        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#bag"></use></svg></span>
+        <h2 class="info-card__title">Catálogo público</h2>
+        <p class="info-card__text">
+          Consulta cómo ven los clientes la página de Manjares y sus filtros.
+        </p>
+      </a>
+
+      <a class="info-card" routerLink="/domicilios" data-reveal appReveal style="--reveal-delay: 360ms">
+        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#box"></use></svg></span>
+        <h2 class="info-card__title">Domicilios</h2>
+        <p class="info-card__text">
+          Revisa la lista de precios de Suba y el formulario de pedidos.
+        </p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RESUMEN ============================ -->
+<section class="section section--tight section--tint">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">Hoy</p>
+      <h2 class="section-title">Resumen de la tienda</h2>
+      <p class="section-lead">{{ today }}</p>
+    </div>
+
+    <div class="price-table" data-reveal appReveal>
+      <div class="price-table__head">
+        <h3 class="price-table__title">Indicadores</h3>
+        <span class="price-table__badge">Desde la API</span>
+      </div>
+      <div class="price-table__row">
+        <span class="price-table__name">Productos en catálogo</span>
+        <span class="price-table__value">
+          @if (loading()) {
+            …
+          } @else {
+            {{ productCount() }}
+          }
+        </span>
+      </div>
+      <div class="price-table__row">
+        <span class="price-table__name">Usuarios registrados</span>
+        <span class="price-table__value">
+          @if (loading()) {
+            …
+          } @else {
+            {{ userCount() }}
+          }
+        </span>
+      </div>
+      <div class="price-table__row">
+        <span class="price-table__name">Atención al cliente</span>
+        <span class="price-table__value">8:00 am — 2:00 pm</span>
+      </div>
+    </div>
+
+    <aside class="notice" data-reveal appReveal>
+      <span class="notice__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#lock"></use></svg></span>
+      <div>
+        <h2 class="notice__title">Acciones protegidas</h2>
+        <p class="notice__text">
+          Editar o eliminar productos y usuarios requiere una sesión de
+          administrador en el backend. Si no has ingresado, ve a
+          <a routerLink="/login">Ingresar</a>.
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>

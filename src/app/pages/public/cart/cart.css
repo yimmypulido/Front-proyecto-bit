@@ -1,0 +1,186 @@
+/* Carrito — se reutilizan los estilos globales (.page-head, .order-layout,
+   .order-aside*, .btn, .empty-state). Aquí viven los estilos propios de la
+   lista de líneas del carrito y sus controles de cantidad. */
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto;
+  align-items: center;
+  gap: clamp(1.2rem, 2.4vw, 2.2rem);
+  padding: 1.4rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.cart-item__img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--cream-alt);
+}
+
+.cart-item__info {
+  min-width: 0;
+}
+
+.cart-item__name {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cart-item__price {
+  margin-top: 0.3rem;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+}
+
+.cart-item__qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.qty-btn {
+  width: 3.2rem;
+  height: 3.2rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--clay);
+  background: rgba(210, 105, 30, 0.1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.qty-btn:hover:not(:disabled) {
+  background: rgba(210, 105, 30, 0.2);
+  transform: translateY(-2px);
+}
+
+.qty-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.qty-btn__value {
+  min-width: 2.6rem;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.cart-item__subtotal {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--clay);
+  white-space: nowrap;
+}
+
+.cart-item__remove {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.cart-item__remove:hover {
+  color: #c0392b;
+  border-color: rgba(192, 57, 43, 0.45);
+}
+
+.cart-list__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.cart-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+.cart-summary strong {
+  font-size: 1.8rem;
+  color: var(--text);
+}
+
+.cart-summary--total {
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.cart-summary--total strong {
+  font-size: 2.4rem;
+  color: var(--ember);
+}
+
+/* Móvil: la línea del carrito pasa a dos filas */
+@media (max-width: 720px) {
+  .cart-item {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'img info remove'
+      'qty qty subtotal';
+    row-gap: 1.2rem;
+  }
+
+  .cart-item__img {
+    grid-area: img;
+  }
+
+  .cart-item__info {
+    grid-area: info;
+  }
+
+  .cart-item__remove {
+    grid-area: remove;
+    justify-self: end;
+  }
+
+  .cart-item__qty {
+    grid-area: qty;
+  }
+
+  .cart-item__subtotal {
+    grid-area: subtotal;
+    justify-self: end;
+  }
+}
+
+.cart-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 5.8rem;
+  height: 5.8rem;
+  margin: 0 auto 1.6rem;
+  border-radius: 50%;
+  color: var(--clay);
+  background: var(--cream-alt);
+}
+.cart-empty-icon .icon { width: 2.8rem; height: 2.8rem; }
+.empty-state h2 { margin-bottom: .6rem; font: 400 3rem var(--display); color: var(--espresso); }

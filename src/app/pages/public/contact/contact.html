@@ -1,0 +1,164 @@
+<!-- ============================ PAGE HEADER ============================ -->
+<section class="page-head page-head--local">
+  <div class="container">
+    <p class="eyebrow">Contacto</p>
+    <h1 class="section-title">Hablemos</h1>
+    <p class="section-lead">
+      Pedidos, dudas sobre el menú o el estado de tu domicilio: escríbenos y te
+      respondemos el mismo día.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ FORM + INFO ============================ -->
+<section class="section">
+  <div class="container">
+    <div class="order-layout">
+      <div data-reveal appReveal>
+        <p class="eyebrow">Escríbenos</p>
+        <h2 class="section-title">Envíanos tu mensaje</h2>
+        <p class="section-lead" style="margin-bottom: 1rem">
+          Llena el formulario y te redirigimos a WhatsApp con el mensaje listo
+          para enviar.
+        </p>
+
+        <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="name">Nombre completo</label>
+              <input
+                class="field__input"
+                [class.is-invalid]="showError('name')"
+                type="text"
+                id="name"
+                name="name"
+                formControlName="name"
+                placeholder="Tu nombre"
+                autocomplete="name"
+              />
+              @if (showError('name')) {
+                <p class="field__error is-visible">Escribe tu nombre (mínimo 3 letras).</p>
+              }
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="email">Correo electrónico</label>
+              <input
+                class="field__input"
+                [class.is-invalid]="showError('email')"
+                type="email"
+                id="email"
+                name="email"
+                formControlName="email"
+                placeholder="tucorreo@ejemplo.com"
+                autocomplete="email"
+              />
+              @if (showError('email')) {
+                <p class="field__error is-visible">Escribe un correo válido.</p>
+              }
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="message">Mensaje</label>
+            <textarea
+              class="field__input field__input--area"
+              [class.is-invalid]="showError('message')"
+              id="message"
+              name="message"
+              formControlName="message"
+              placeholder="Cuéntanos qué necesitas (mínimo 10 letras)"
+            ></textarea>
+            @if (showError('message')) {
+              <p class="field__error is-visible">Escribe un mensaje un poco más largo.</p>
+            }
+          </div>
+
+          <button class="btn btn--primary form__submit" type="submit">
+            Enviar por WhatsApp
+          </button>
+
+          @if (status() !== 'idle') {
+            <p
+              class="form__status is-visible"
+              [class.is-ok]="status() === 'ok'"
+              [class.is-error]="status() === 'error'"
+              role="status"
+            >
+              {{ statusMsg() }}
+            </p>
+          }
+        </form>
+      </div>
+
+      <aside class="order-aside">
+        <div class="order-aside__card" data-reveal appReveal>
+          <h2 class="order-aside__title">Contacto directo</h2>
+
+          <a class="order-aside__item" href="https://wa.me/573209394803" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#chat"></use></svg>
+            <span>
+              <strong>WhatsApp</strong>
+              320 939 4803
+            </span>
+          </a>
+
+          <a class="order-aside__item" href="tel:+573138822655">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#phone"></use></svg>
+            <span>
+              <strong>Teléfono</strong>
+              313 882 2655
+            </span>
+          </a>
+
+          <a class="order-aside__item" href="https://maps.app.goo.gl/SdjEdEZkmsSXYCFD8" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#pin"></use></svg>
+            <span>
+              <strong>Ubicación</strong>
+              Calle 151b #103F-17, Turingia
+            </span>
+          </a>
+        </div>
+
+        <div class="order-aside__card order-aside__card--dark" data-reveal appReveal style="--reveal-delay: 140ms">
+          <h2 class="order-aside__title">Horario de atención</h2>
+          <dl class="schedule">
+            <div class="schedule__row">
+              <dt>Lunes a sábado</dt>
+              <dd>7:00 am — 2:00 pm</dd>
+            </div>
+            <div class="schedule__row">
+              <dt>Domicilios</dt>
+              <dd>8:00 am — 12:00 pm</dd>
+            </div>
+            <div class="schedule__row">
+              <dt>Domingo</dt>
+              <dd>Cerrado</dd>
+            </div>
+          </dl>
+          <p class="order-aside__note">
+            Responde lo antes posible: horneamos cada mañana y el inventario
+            cambia día a día.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ NOTA ============================ -->
+<section class="section section--tight">
+  <div class="container">
+    <aside class="notice" data-reveal appReveal>
+      <span class="notice__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#info"></use></svg></span>
+      <div>
+        <h2 class="notice__title">¿Ya sabes qué quieres?</h2>
+        <p class="notice__text">
+          Si solo quieres hacer un pedido, ve directo a
+          <a routerLink="/manjares">Manjares</a> o arma tu lista en el
+          <a routerLink="/cart">carrito</a> y confírmala por WhatsApp.
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>

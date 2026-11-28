@@ -1,0 +1,56 @@
+<!-- ============================ PAGE HEADER ============================ -->
+<section class="page-head page-head--panel">
+  <div class="container">
+    <p class="eyebrow">Panel privado</p>
+    <h1 class="section-title">Usuarios</h1>
+    <p class="section-lead">
+      Cuentas registradas en la tienda. Los cambios de rol o la eliminación
+      requieren sesión de administrador.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ LISTA ============================ -->
+<section class="section section--tight">
+  <div class="container">
+    @if (loading()) {
+      <p class="empty-state">Cargando usuarios…</p>
+    } @else if (users().length === 0) {
+      <div class="empty-state" data-reveal appReveal>
+        <p>Aún no hay usuarios registrados.</p>
+        <a class="btn btn--primary" routerLink="/register">Crear la primera cuenta</a>
+      </div>
+    } @else {
+      <div class="price-table" data-reveal appReveal>
+        <div class="price-table__head">
+          <h2 class="price-table__title">Total: {{ users().length }}</h2>
+          <span class="price-table__badge">Desde la API</span>
+        </div>
+
+        @for (user of users(); track user._id || user.email) {
+          <div class="price-table__row">
+            <span class="price-table__name">
+              {{ user.name }}
+              <span class="user-role" [class.user-role--admin]="user.role === 'admin'">
+                {{ roleLabel(user) }}
+              </span>
+            </span>
+            <span class="price-table__value">{{ user.email }}</span>
+          </div>
+        }
+      </div>
+
+      <aside class="notice" data-reveal appReveal>
+        <span class="notice__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#lock"></use></svg></span>
+        <div>
+          <h2 class="notice__title">Gestión de cuentas</h2>
+          <p class="notice__text">
+            Para editar o eliminar un usuario necesitas iniciar sesión con un
+            rol <strong>admin</strong>. Si aún no tienes cuenta, crea una desde
+            <a routerLink="/register">Registro</a>.
+          </p>
+        </div>
+      </aside>
+    }
+  </div>
+</section>
