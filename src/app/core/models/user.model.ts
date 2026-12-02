@@ -7,7 +7,7 @@
  */
 
 /** Roles permitidos por el enum del esquema del backend */
-export type UserRole = 'users' | 'admin';
+export type UserRole = 'user' | 'admin';
 
 export interface User {
   /** ObjectId de MongoDB (solo en registros existentes) */

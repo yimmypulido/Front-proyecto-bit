@@ -6,8 +6,21 @@
  * Aquí modelamos tanto el item como el envoltorio de la respuesta.
  */
 
-// Categorías usadas por los filtros del diseño (data-category en el HTML original)
-export type ProductCategory = 'salado' | 'dulce' | 'especialidad';
+export const PRODUCT_CATEGORIES = [
+  { key: 'salado', label: 'Salados' },
+  { key: 'dulce', label: 'Dulces' },
+  { key: 'especialidad', label: 'Especialidades' },
+] as const;
+
+export type ProductCategory = typeof PRODUCT_CATEGORIES[number]['key'];
+
+export function normalizeCategory(value: unknown): ProductCategory | undefined {
+  if (typeof value !== 'string') return undefined;
+  const category = value.trim().toLowerCase();
+  return PRODUCT_CATEGORIES.find(({ key, label }) =>
+    category === key || category === label.toLowerCase()
+  )?.key;
+}
 
 export interface Product {
   /** ObjectId de MongoDB (solo en registros existentes) */
@@ -17,9 +30,7 @@ export interface Product {
   description: string;
   image: string;
 
-  // ---- Campos de presentación (opcionales en el esquema del backend) ----
-  // El modelo actual solo garantiza name/price/description/image, así que
-  // estos campos se tratan como opcionales y el front tiene valores por defecto.
+  /** Los productos anteriores a la clasificación pueden carecer de categoría. */
   category?: ProductCategory;
   /** Etiqueta destacada tipo "Favorito" o "★ Star" */
   badge?: string;

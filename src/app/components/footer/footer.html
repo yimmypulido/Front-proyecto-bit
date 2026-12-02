@@ -20,7 +20,11 @@
           <li><a routerLink="/domicilios">Domicilios</a></li>
           <li><a routerLink="/contact">Contacto</a></li>
           <li><a routerLink="/cart">Carrito</a></li>
-          <li><a routerLink="/login">Ingresar</a></li>
+          @if (role() === 'admin') {
+            <li><a routerLink="/dashboard">Panel de la tienda</a></li>
+          } @else if (!role()) {
+            <li><a routerLink="/login">Ingresar</a></li>
+          }
           <li><a routerLink="/" fragment="scrolly">Nuestra empanada</a></li>
         </ul>
       </nav>

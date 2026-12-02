@@ -3,10 +3,6 @@
   <div class="account-panel" data-reveal appReveal>
     <p class="eyebrow">Bienvenido</p>
     <h1 class="section-title">Ingresar</h1>
-    <p class="section-lead">
-      Entra para gestionar el catálogo y ver los usuarios registrados de la
-      tienda.
-    </p>
     <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
         <div class="field">
           <label class="field__label" for="email">Correo electrónico</label>
@@ -61,10 +57,6 @@
       <p class="auth__links">
         ¿No tienes cuenta?
         <a routerLink="/register">Créala aquí</a>
-      </p>
-      <p class="auth__links">
-        ¿Eres administrador?
-        <a routerLink="/dashboard">Ir al panel</a>
       </p>
   </div>
 </section>

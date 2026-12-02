@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { UserService } from '../../services/user-service';
 
 /**
  * Footer compartido — replicado de Backend/index.html.
@@ -13,5 +14,6 @@ import { RouterLink } from '@angular/router';
   styleUrl: './footer.css',
 })
 export class Footer {
+  readonly role = inject(UserService).role;
   readonly year = new Date().getFullYear();
 }

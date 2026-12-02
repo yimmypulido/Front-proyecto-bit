@@ -8,7 +8,7 @@ import {
   FALLBACK_PRODUCTS,
   DELIVERY_PRICES,
 } from '../../../core/data/catalog.data';
-import { Product, ProductCategory } from '../../../core/models/product.model';
+import { Product, ProductCategory, PRODUCT_CATEGORIES } from '../../../core/models/product.model';
 
 type FilterKey = 'todos' | ProductCategory;
 
@@ -43,9 +43,7 @@ export class Products implements OnInit {
 
   readonly filters: FilterOption[] = [
     { key: 'todos', label: 'Todos' },
-    { key: 'salado', label: 'Salados' },
-    { key: 'dulce', label: 'Dulces' },
-    { key: 'especialidad', label: 'Especialidades' },
+    ...PRODUCT_CATEGORIES,
   ];
 
   readonly deliveryPrices = DELIVERY_PRICES;

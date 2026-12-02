@@ -8,7 +8,7 @@ import { UserService } from '../../../services/user-service';
  * Página de Ingreso — POST /login del backend.
  *
  * El backend devuelve una cookie httpOnly con el token (UserService.login usa
- * withCredentials). Si las credenciales son válidas se redirige al panel.
+ * withCredentials). El rol de la cuenta determina la página de destino.
  */
 @Component({
   selector: 'app-login',
@@ -38,6 +38,7 @@ export class Login {
   }
 
   onSubmit(): void {
+    if (this.sending()) return;
     this.submitted.set(true);
 
     if (this.form.invalid) {
@@ -56,7 +57,8 @@ export class Login {
           this.status.set('ok');
           this.statusMsg.set(res.msg ?? 'Inicio exitoso. Bienvenido.');
           this.form.reset();
-          setTimeout(() => this.router.navigateByUrl('/dashboard'), 600);
+          const destination = this.userService.role() === 'admin' ? '/dashboard' : '/manjares';
+          void this.router.navigateByUrl(destination, { replaceUrl: true });
         } else {
           this.status.set('error');
           this.statusMsg.set(res.msg ?? 'Credenciales incorrectas.');

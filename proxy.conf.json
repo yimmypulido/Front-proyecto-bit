@@ -1,20 +1,5 @@
 {
-  "/products": {
-    "target": "http://localhost:3000",
-    "secure": false,
-    "changeOrigin": true
-  },
-  "/services": {
-    "target": "http://localhost:3000",
-    "secure": false,
-    "changeOrigin": true
-  },
-  "/users": {
-    "target": "http://localhost:3000",
-    "secure": false,
-    "changeOrigin": true
-  },
-  "/login": {
+  "/api/**": {
     "target": "http://localhost:3000",
     "secure": false,
     "changeOrigin": true

@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, catchError, of } from 'rxjs';
-import { ApiResponse, Product } from '../core/models/product.model';
+import { ApiResponse, normalizeCategory, Product } from '../core/models/product.model';
 import { environment } from '../../environments/environment';
 
 /**
@@ -14,18 +14,20 @@ import { environment } from '../../environments/environment';
  *   PATCH  /products/:id   → actualizar
  *   DELETE /products/:id   → eliminar
  *
- * En desarrollo, `ng serve` proxya /products hacia http://localhost:3000
- * (ver proxy.conf.json), por eso la URL base es relativa.
+ * En desarrollo, el proxy envía /api/products a Express.
  */
 @Injectable({ providedIn: 'root' })
 export class ProductService {
   private readonly http = inject(HttpClient);
-  private readonly base = environment.apiBase; // '' en dev → usa proxy
+  private readonly base = environment.apiBase;
 
-  /** Devuelve todos los productos; si la API falla o está vacía, usa el catálogo de respaldo. */
+  /** Devuelve el catálogo con las categorías de registros antiguos normalizadas. */
   getProducts(): Observable<Product[]> {
     return this.http.get<ApiResponse<Product[]>>(`${this.base}/products`).pipe(
-      map((res) => (Array.isArray(res?.data) ? res.data : [])),
+      map((res) => {
+        if (!Array.isArray(res?.data)) return [];
+        return res.data.map((product) => ({ ...product, category: normalizeCategory(product.category) }));
+      }),
       catchError(() => of([] as Product[]))
     );
   }
@@ -43,20 +45,20 @@ export class ProductService {
    * mostrar el mensaje de validación del backend cuando algo sale mal.
    */
   createProduct(payload: Product): Observable<Product> {
-    return this.http.post<ApiResponse<Product>>(`${this.base}/products`, payload).pipe(
+    return this.http.post<ApiResponse<Product>>(`${this.base}/products`, payload, { withCredentials: true }).pipe(
       map((res) => res?.data ?? ({} as Product))
     );
   }
 
   updateProduct(id: string, payload: Partial<Product>): Observable<Product | null> {
-    return this.http.patch<ApiResponse<Product>>(`${this.base}/products/${id}`, payload).pipe(
+    return this.http.patch<ApiResponse<Product>>(`${this.base}/products/${id}`, payload, { withCredentials: true }).pipe(
       map((res) => res?.data ?? null),
       catchError(() => of(null))
     );
   }
 
   deleteProduct(id: string): Observable<boolean> {
-    return this.http.delete<ApiResponse<unknown>>(`${this.base}/products/${id}`).pipe(
+    return this.http.delete<ApiResponse<unknown>>(`${this.base}/products/${id}`, { withCredentials: true }).pipe(
       map((res) => !!res?.ok),
       catchError(() => of(false))
     );

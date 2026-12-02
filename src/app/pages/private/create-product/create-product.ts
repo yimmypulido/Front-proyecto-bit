@@ -3,7 +3,7 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angula
 import { RouterLink } from '@angular/router';
 import { RevealDirective } from '../../../core/directives/reveal.directive';
 import { MoneyPipe } from '../../../core/pipes/money.pipe';
-import { Product, ProductCategory } from '../../../core/models/product.model';
+import { Product, PRODUCT_CATEGORIES } from '../../../core/models/product.model';
 import { ProductService } from '../../../services/product-service';
 
 /**
@@ -24,11 +24,7 @@ export class CreateProduct {
   private readonly fb = inject(FormBuilder);
   private readonly productService = inject(ProductService);
 
-  readonly categories: { key: ProductCategory; label: string }[] = [
-    { key: 'salado', label: 'Salado' },
-    { key: 'dulce', label: 'Dulce' },
-    { key: 'especialidad', label: 'Especialidad' },
-  ];
+  readonly categories = PRODUCT_CATEGORIES;
 
   readonly form: FormGroup = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(3)]],
@@ -52,6 +48,7 @@ export class CreateProduct {
   }
 
   onSubmit(): void {
+    if (this.sending()) return;
     this.submitted.set(true);
 
     if (this.form.invalid) {
@@ -103,7 +100,7 @@ export class CreateProduct {
       error: (err) => {
         this.sending.set(false);
         this.status.set('error');
-        this.statusMsg.set(err?.error?.msg ?? 'No pudimos conectar con el servidor.');
+        this.statusMsg.set(err?.error?.message ?? err?.error?.msg ?? 'No pudimos conectar con el servidor.');
       },
     });
   }
