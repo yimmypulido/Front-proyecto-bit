@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map, catchError, of, tap } from 'rxjs';
+import { Observable, map, catchError, of, tap, throwError } from 'rxjs';
 import { AuthResult, User, UserResponse, UserRole } from '../core/models/user.model';
 import { environment } from '../../environments/environment';
 
@@ -44,11 +44,11 @@ export class UserService {
     );
   }
 
-  /** Todos los usuarios; si la API falla o no hay registros, devuelve []. */
+  /** El backend devuelve 404 cuando la colección está vacía. */
   getUsers(): Observable<User[]> {
     return this.http.get<UserResponse<User[]>>(`${this.base}/users`, { withCredentials: true }).pipe(
       map((res) => (Array.isArray(res?.data) ? res.data : [])),
-      catchError(() => of([] as User[]))
+      catchError((err) => err.status === 404 ? of([] as User[]) : throwError(() => err))
     );
   }
 
@@ -74,7 +74,7 @@ export class UserService {
   /** Actualiza un usuario (requiere sesión de admin en el backend). */
   updateUser(id: string, payload: Partial<User>): Observable<User | null> {
     return this.http.patch<UserResponse<User>>(`${this.base}/users/${id}`, payload, { withCredentials: true }).pipe(
-      map((res) => res?.data ?? null),
+      map((res) => res?.ok ? res.data ?? null : null),
       catchError(() => of(null))
     );
   }

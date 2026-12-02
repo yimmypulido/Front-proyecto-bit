@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { catchError, of } from 'rxjs';
 import { RevealDirective } from '../../../core/directives/reveal.directive';
 import { ProductService } from '../../../services/product-service';
 import { UserService } from '../../../services/user-service';
@@ -32,12 +33,12 @@ export class Dashboard implements OnInit {
   });
 
   ngOnInit(): void {
-    this.productService.getProducts().subscribe((products) => {
+    this.productService.getProducts().pipe(catchError(() => of([]))).subscribe((products) => {
       this.productCount.set(products.length);
       this.loading.set(false);
     });
 
-    this.userService.getUsers().subscribe((users) => {
+    this.userService.getUsers().pipe(catchError(() => of([]))).subscribe((users) => {
       this.userCount.set(users.length);
     });
   }

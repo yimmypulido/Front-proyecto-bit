@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map, catchError, of } from 'rxjs';
+import { Observable, map, catchError, of, throwError } from 'rxjs';
 import { ApiResponse, normalizeCategory, Product } from '../core/models/product.model';
 import { environment } from '../../environments/environment';
 
@@ -28,7 +28,7 @@ export class ProductService {
         if (!Array.isArray(res?.data)) return [];
         return res.data.map((product) => ({ ...product, category: normalizeCategory(product.category) }));
       }),
-      catchError(() => of([] as Product[]))
+      catchError((err) => err.status === 404 ? of([] as Product[]) : throwError(() => err))
     );
   }
 

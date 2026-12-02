@@ -50,3 +50,5 @@
   color: var(--text);
   text-align: right;
 }
+
+.product-category::first-letter { text-transform: uppercase; }

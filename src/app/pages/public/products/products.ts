@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { catchError, of } from 'rxjs';
 import { RevealDirective } from '../../../core/directives/reveal.directive';
 import { MoneyPipe } from '../../../core/pipes/money.pipe';
 import { ProductService } from '../../../services/product-service';
@@ -57,7 +58,7 @@ export class Products implements OnInit {
   });
 
   ngOnInit(): void {
-    this.productsService.getProducts().subscribe((data) => {
+    this.productsService.getProducts().pipe(catchError(() => of([]))).subscribe((data) => {
       // Si la BD está vacía, mostramos el catálogo de respaldo (mismo diseño)
       this.allProducts.set(data.length ? data : FALLBACK_PRODUCTS);
       this.loading.set(false);

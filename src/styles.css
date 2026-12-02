@@ -71,6 +71,8 @@ h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; }
 .btn--primary:hover { background: #fac479; }
 .btn--ghost { color: var(--espresso); background: var(--bg-elevated); border-color: var(--border-strong); }
 .btn--ghost:hover { background: var(--cream-alt); border-color: var(--clay); }
+.btn--danger { color: #8b3022; background: var(--bg-elevated); border-color: #ca958d; }
+.btn--danger:hover { background: #f9e7df; border-color: #8b3022; }
 .btn--outline { border-color: #a38b76; color: var(--cream); background: rgb(32 22 15 / .4); }
 .btn--outline:hover { background: var(--cocoa); border-color: var(--butter); }
 .btn--invert { color: var(--espresso); background: var(--cream); }
@@ -136,6 +138,13 @@ h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; }
   background: var(--bg-elevated);
 }
 .price-table { overflow: hidden; }
+.admin-table-scroll { overflow-x: auto; }
+.admin-table { width: 100%; min-width: 48rem; border-collapse: collapse; text-align: left; }
+.admin-table th, .admin-table td { padding: 1.2rem clamp(1.2rem, 2vw, 3rem); overflow-wrap: anywhere; }
+.admin-table thead { background: var(--cream-alt); color: var(--cocoa); font-size: 1.4rem; }
+.admin-table tbody tr { border-top: 1px solid var(--border); }
+.admin-table .btn { white-space: nowrap; }
+.admin-feedback { margin-bottom: 1.2rem; }
 .price-table__head, .price-table__row, .schedule__row, .form__summary {
   display: flex;
   align-items: baseline;

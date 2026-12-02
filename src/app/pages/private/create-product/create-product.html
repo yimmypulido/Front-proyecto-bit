@@ -195,3 +195,47 @@
     </div>
   </div>
 </section>
+
+<section class="section section--tight section--tint" aria-labelledby="products-heading">
+  <div class="container">
+    @if (deleteFeedback(); as message) {
+      <p class="admin-feedback form__status" [class.is-ok]="message.ok" [class.is-error]="!message.ok" role="status">{{ message.text }}</p>
+    }
+    <div class="price-table">
+      <div class="price-table__head">
+        <h2 id="products-heading" class="price-table__title">Productos del catálogo</h2>
+      </div>
+      @if (products.isLoading()) {
+        <p class="empty-state">Cargando productos…</p>
+      } @else if (products.error()) {
+        <div class="empty-state">
+          <p role="alert">No se pudo cargar el catálogo.</p>
+          <button type="button" class="btn btn--ghost btn--sm" (click)="products.reload()">Reintentar</button>
+        </div>
+      } @else if (products.value().length === 0) {
+        <p class="empty-state">Aún no hay productos en el catálogo.</p>
+      } @else {
+        <div class="admin-table-scroll">
+          <table class="admin-table" aria-labelledby="products-heading">
+            <thead><tr><th scope="col">Producto</th><th scope="col">Categoría</th><th scope="col">Precio en mostrador</th><th scope="col">Acciones</th></tr></thead>
+            <tbody>
+              @for (product of products.value(); track product._id || product.name) {
+                <tr>
+                  <th scope="row">{{ product.name }}</th>
+                  <td class="product-category">{{ product.category || 'Sin categoría' }}</td>
+                  <td>{{ product.price | money }}</td>
+                  <td>
+                    <button class="btn btn--danger btn--sm" type="button" [disabled]="!product._id || deletingId() !== null"
+                      [attr.aria-label]="'Eliminar producto ' + product.name" (click)="deleteProduct(product)">
+                      {{ deletingId() === product._id ? 'Eliminando…' : 'Eliminar producto' }}
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</section>

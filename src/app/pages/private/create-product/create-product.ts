@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { RevealDirective } from '../../../core/directives/reveal.directive';
@@ -23,6 +24,16 @@ import { ProductService } from '../../../services/product-service';
 export class CreateProduct {
   private readonly fb = inject(FormBuilder);
   private readonly productService = inject(ProductService);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly catalogVersion = signal(0);
+
+  readonly products = rxResource({
+    params: this.catalogVersion,
+    stream: () => this.productService.getProducts(),
+    defaultValue: [],
+  });
+  readonly deletingId = signal<string | null>(null);
+  readonly deleteFeedback = signal<{ ok: boolean; text: string } | null>(null);
 
   readonly categories = PRODUCT_CATEGORIES;
 
@@ -88,6 +99,8 @@ export class CreateProduct {
       next: (product) => {
         this.sending.set(false);
         if (product?._id) {
+          this.catalogVersion.update((version) => version + 1);
+          this.deleteFeedback.set(null);
           this.status.set('ok');
           this.statusMsg.set(`"${payload.name}" quedó en el catálogo.`);
           this.form.reset({ category: 'salado' });
@@ -102,6 +115,20 @@ export class CreateProduct {
         this.status.set('error');
         this.statusMsg.set(err?.error?.message ?? err?.error?.msg ?? 'No pudimos conectar con el servidor.');
       },
+    });
+  }
+
+  deleteProduct(product: Product): void {
+    if (!product._id || this.deletingId()) return;
+    if (!window.confirm(`¿Eliminar «${product.name}» del catálogo? Esta acción es permanente.`)) return;
+    this.deletingId.set(product._id);
+    this.deleteFeedback.set(null);
+    this.productService.deleteProduct(product._id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((ok) => {
+      this.deletingId.set(null);
+      this.deleteFeedback.set({
+        ok, text: ok ? `Se eliminó «${product.name}» del catálogo.` : `No se pudo eliminar «${product.name}».`,
+      });
+      if (ok) this.catalogVersion.update((version) => version + 1);
     });
   }
 }
