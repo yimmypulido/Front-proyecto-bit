@@ -135,6 +135,7 @@
 .dish__foot .icon { color: var(--clay); }
 .recipe { border-block: 1px solid var(--border); background: #f5e8d7; }
 .recipe .section-head { margin-bottom: 3.5rem; }
+.recipe__picker { margin-bottom: 1.8rem; }
 .scrolly { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(3rem, 6vw, 9rem); }
 .scrolly__stage { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
 .scrolly__figure {
@@ -167,6 +168,7 @@
   transform-origin: 24% 85%;
   transform: translate3d(calc(-16% + var(--open)*28%), calc(3% - var(--open)*8%), 0) rotate(calc(-2deg + var(--open)*12deg));
 }
+.recipe__art--round { container-type: size; }
 .recipe__shadow {
   position: absolute;
   left: 10%;

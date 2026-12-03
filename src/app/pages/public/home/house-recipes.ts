@@ -1,0 +1,58 @@
+export const HOUSE_RECIPES = {
+  empanada: {
+    label: 'Empanada',
+    title: 'Una empanada',
+    product: 'Empanada',
+    caption: 'Empanada de carne',
+    description: 'Empanada que se abre en dos y deja ver el relleno de carne, arroz y huevo',
+    orderLabel: 'Pedir mi empanada',
+    steps: [
+      { title: 'La masa', text: 'Trigo, sal y agua tibia. Amasamos hasta que la masa queda suave y se deja estirar a mano.' },
+      { title: 'El relleno', text: 'Repartimos la carne molida, el arroz y el huevo sobre cada disco. Luego doblamos la masa y sellamos el borde.' },
+      { title: 'El horno', text: 'Horneamos por tandas. El borde toma color y la masa sale dorada, con ese crujido que se oye desde el mostrador.' },
+      { title: 'A tu mesa', text: 'Elige la de carne, la mixta o la de pollo. Pasa por Turingia o pídela a domicilio en Suba.' },
+    ],
+  },
+  papa: {
+    label: 'Papa rellena',
+    title: 'Una papa rellena',
+    product: 'Papa rellena',
+    caption: 'Papa rellena',
+    description: 'Papa dorada que se abre en dos y deja ver el huevo duro rodeado de papa, arroz y carne',
+    orderLabel: 'Pedir mi papa rellena',
+    steps: [
+      { title: 'La papa', text: 'Cocinamos la papa hasta que está tierna. La prensamos y le damos forma con las manos.' },
+      { title: 'El relleno', text: 'En el centro va un huevo duro con arroz y carne. Lo envolvemos con la papa hasta formar una bola.' },
+      { title: 'La fritura', text: 'Pasamos la papa por el rebozado y la freímos. La cubierta queda dorada, con pequeños pliegues crujientes.' },
+      { title: 'A tu mesa', text: 'Pártela por la mitad para descubrir el huevo en el centro. Pídela en Turingia o a domicilio en Suba.' },
+    ],
+  },
+  arepa: {
+    label: 'Arepa de huevo',
+    title: 'Una arepa de huevo',
+    product: 'Arepa de huevo',
+    caption: 'Arepa de huevo',
+    description: 'Arepa redonda de maíz dorado que se abre en dos y deja ver el huevo y la carne desmechada',
+    orderLabel: 'Pedir mi arepa de huevo',
+    steps: [
+      { title: 'El maíz', text: 'Amasamos el maíz y aplanamos cada porción hasta formar un disco delgado.' },
+      { title: 'El bolsillo', text: 'Freímos el disco hasta que se infla. Hacemos una abertura en el borde para rellenarlo.' },
+      { title: 'El huevo', text: 'Por la abertura entran el huevo y la carne desmechada. Sellamos con masa y volvemos a freír hasta que la arepa queda dorada.' },
+      { title: 'A tu mesa', text: 'Al partirla se ven la clara, la yema y las hebras de carne entre las dos capas de maíz. Pídela en Turingia o a domicilio en Suba.' },
+    ],
+  },
+  yuca: {
+    label: 'Pastel de yuca',
+    title: 'Un pastel de yuca',
+    product: 'Pastel de yuca',
+    caption: 'Pastel de yuca',
+    description: 'Pastel ovalado de yuca que se abre por la mitad y deja ver el arroz, la carne molida y el huevo duro',
+    orderLabel: 'Pedir mi pastel de yuca',
+    steps: [
+      { title: 'La yuca', text: 'Cocinamos la yuca y la amasamos hasta que queda suave. Aplanamos una porción en la palma de la mano.' },
+      { title: 'El relleno', text: 'Sobre la masa ponemos arroz, carne molida y medio huevo duro.' },
+      { title: 'La corteza', text: 'Envolvemos el relleno, damos al pastel su forma ovalada y lo freímos hasta que la corteza queda dorada.' },
+      { title: 'A tu mesa', text: 'Al partirlo se ve la yema entre los granos de arroz. Pídelo en Turingia o a domicilio en Suba.' },
+    ],
+  },
+} as const;

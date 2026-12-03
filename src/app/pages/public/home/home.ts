@@ -4,6 +4,7 @@ import {
   OnDestroy,
   ElementRef,
   ViewChild,
+  computed,
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -11,11 +12,14 @@ import { RevealDirective } from '../../../core/directives/reveal.directive';
 import { MoneyPipe } from '../../../core/pipes/money.pipe';
 import { FALLBACK_HIGHLIGHTS } from '../../../core/data/catalog.data';
 import { Product } from '../../../core/models/product.model';
+import { HOUSE_RECIPES } from './house-recipes';
+import { PotatoAnimation } from './potato-animation';
+import { SplitRecipeAnimation } from './split-recipe-animation';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, RevealDirective, MoneyPipe],
+  imports: [RouterLink, RevealDirective, MoneyPipe, PotatoAnimation, SplitRecipeAnimation],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -26,6 +30,11 @@ export class Home implements AfterViewInit, OnDestroy {
   @ViewChild('scrollySteps', { static: false }) stepsRef?: ElementRef<HTMLElement>;
 
   readonly highlights: Product[] = FALLBACK_HIGHLIGHTS;
+  readonly recipeNames = ['empanada', 'papa', 'arepa', 'yuca'] as const;
+  readonly recipes = HOUSE_RECIPES;
+  readonly selectedRecipe = signal<keyof typeof HOUSE_RECIPES>('empanada');
+  readonly recipe = computed(() => this.recipes[this.selectedRecipe()]);
+  readonly recipeProduct = computed(() => this.highlights.find((item) => item.name === this.recipe().product));
 
   private observer?: IntersectionObserver;
   private ticking = false;

@@ -1,0 +1,58 @@
+:host {
+  --split: min(1, calc(var(--open) * 1.2));
+  --turn: min(1, calc(var(--split) * 2));
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  height: min(76cqh, 45cqw);
+  aspect-ratio: 718 / 654;
+  transform: translateX(-50%);
+}
+.potato__half, .potato__half::before, .potato__half::after {
+  position: absolute;
+  inset: 0;
+  transition: transform 100ms ease-out;
+}
+.potato__half--left {
+  --direction: to right;
+  transform-origin: 50% 85%;
+  transform: translate3d(calc(-9% * var(--split)), calc(-8% * var(--split)), 0) rotate(calc(-6deg * var(--split)));
+}
+.potato__half--right {
+  --direction: to left;
+  transform-origin: 50% 85%;
+  transform: translate3d(calc(12% * var(--split)), calc(-3% * var(--split)), 0) rotate(calc(8deg * var(--split)));
+}
+.potato__half::before, .potato__half::after {
+  content: "";
+  background: center bottom / 100% 100% no-repeat;
+}
+/* Cada mitad lleva su porción de corteza y la cara interior que aparece al girar. */
+.potato__half::before {
+  --edge: calc(50% - 54% * var(--turn));
+  z-index: 1;
+  background-image: url("/img/papa-rellena-entera.webp");
+  mask-image: linear-gradient(var(--direction), black var(--edge), transparent calc(var(--edge) + 4%));
+}
+.potato__half--left::before { clip-path: inset(0 49.9% 0 0); }
+.potato__half--right::before { clip-path: inset(0 0 0 50%); }
+.potato__half::after {
+  --edge: calc(100% - 110% * var(--turn));
+  mask-image: linear-gradient(var(--direction), transparent var(--edge), black calc(var(--edge) + 4%));
+}
+.potato__half--left::after {
+  inset: auto 50% 0 auto;
+  width: 85%;
+  aspect-ratio: 611 / 626;
+  transform-origin: right center;
+  transform: scaleX(calc(.59 + .41 * var(--split)));
+  background-image: url("/img/papa-rellena-izquierda.webp");
+}
+.potato__half--right::after {
+  inset: auto auto 0 50%;
+  width: 79%;
+  aspect-ratio: 567 / 660;
+  transform-origin: left center;
+  transform: scaleX(calc(.63 + .37 * var(--split)));
+  background-image: url("/img/papa-rellena-derecha.webp");
+}
