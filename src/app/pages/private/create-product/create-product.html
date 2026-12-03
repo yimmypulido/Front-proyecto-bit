@@ -13,192 +13,13 @@
 <!-- ============================ FORM ============================ -->
 <section class="section section--tight">
   <div class="container">
-    <div class="order-layout">
-      <div data-reveal appReveal>
-        <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-          <div class="field">
-            <label class="field__label" for="name">Nombre *</label>
-            <input
-              class="field__input"
-              [class.is-invalid]="showError('name')"
-              type="text"
-              id="name"
-              name="name"
-              formControlName="name"
-              placeholder="Ej: Pastel de yuca"
-            />
-            @if (showError('name')) {
-              <p class="field__error is-visible">Escribe el nombre del producto (mínimo 3 letras).</p>
-            }
-          </div>
-
-          <div class="form__row">
-            <div class="field">
-              <label class="field__label" for="price">Precio en mostrador *</label>
-              <input
-                class="field__input"
-                [class.is-invalid]="showError('price')"
-                type="number"
-                id="price"
-                name="price"
-                formControlName="price"
-                placeholder="3000"
-                min="0"
-              />
-              @if (showError('price')) {
-                <p class="field__error is-visible">Ingresa un precio válido (mínimo 100).</p>
-              }
-            </div>
-
-            <div class="field">
-              <label class="field__label" for="homePrice">Precio a domicilio</label>
-              <input
-                class="field__input"
-                [class.is-invalid]="showError('homePrice')"
-                type="number"
-                id="homePrice"
-                name="homePrice"
-                formControlName="homePrice"
-                placeholder="2700 (opcional)"
-                min="0"
-              />
-              @if (showError('homePrice')) {
-                <p class="field__error is-visible">El precio de domicilio no puede ser negativo.</p>
-              }
-            </div>
-          </div>
-
-          <fieldset class="field">
-            <legend class="field__label">Categoría *</legend>
-            <div class="chips">
-              @for (c of categories; track c.key) {
-                <label class="chip">
-                  <input type="radio" name="category" formControlName="category" [value]="c.key" />
-                  <span>{{ c.label }}</span>
-                </label>
-              }
-            </div>
-          </fieldset>
-
-          <div class="form__row">
-            <div class="field">
-              <label class="field__label" for="image">Imagen *</label>
-              <input
-                class="field__input"
-                [class.is-invalid]="showError('image')"
-                type="text"
-                id="image"
-                name="image"
-                formControlName="image"
-                placeholder="/img/pasteles.png o https://…"
-              />
-              @if (showError('image')) {
-                <p class="field__error is-visible">Usa una ruta (/img/…) o una URL https://.</p>
-              }
-            </div>
-
-            <div class="field">
-              <label class="field__label" for="badge">Etiqueta destacada</label>
-              <input
-                class="field__input"
-                type="text"
-                id="badge"
-                name="badge"
-                formControlName="badge"
-                placeholder="Ej: Favorito (opcional)"
-              />
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="description">Descripción *</label>
-            <textarea
-              class="field__input field__input--area"
-              [class.is-invalid]="showError('description')"
-              id="description"
-              name="description"
-              formControlName="description"
-              placeholder="Cuéntale al cliente qué lleva y por qué está bueno"
-            ></textarea>
-            @if (showError('description')) {
-              <p class="field__error is-visible">Escribe una descripción de al menos 10 letras.</p>
-            }
-          </div>
-
-          <div class="field">
-            <label class="field__label" for="tags">Ingredientes</label>
-            <input
-              class="field__input"
-              type="text"
-              id="tags"
-              name="tags"
-              formControlName="tags"
-              placeholder="Yuca, Carne, Huevo (separadas por coma)"
-            />
-          </div>
-
-          <button class="btn btn--primary form__submit" type="submit" [disabled]="sending()">
-            {{ sending() ? 'Guardando…' : 'Guardar producto' }}
-          </button>
-
-          @if (status() !== 'idle') {
-            <p
-              class="form__status is-visible"
-              [class.is-ok]="status() === 'ok'"
-              [class.is-error]="status() === 'error'"
-              role="status"
-            >
-              {{ statusMsg() }}
-            </p>
-          }
-        </form>
-      </div>
-
-      <aside class="order-aside">
-        <div class="order-aside__card" data-reveal appReveal>
-          <h2 class="order-aside__title">Vista previa</h2>
-
-          <div class="preview">
-            @if (form.get('image')?.value) {
-              <img class="preview__img" [src]="form.get('image')?.value" alt="" />
-            } @else {
-              <div class="preview__placeholder">Sin imagen</div>
-            }
-            <div class="preview__body">
-              <div class="cart-summary">
-                <span>Nombre</span>
-                <strong>{{ form.get('name')?.value || '—' }}</strong>
-              </div>
-              <div class="cart-summary">
-                <span>Mostrador</span>
-                <strong>{{ (form.get('price')?.value || 0) | money }}</strong>
-              </div>
-              <div class="cart-summary">
-                <span>Domicilio</span>
-                <strong>{{ form.get('homePrice')?.value ? (form.get('homePrice')?.value | money) : '—' }}</strong>
-              </div>
-            </div>
-          </div>
-
-          <p class="order-aside__note">
-            Los productos nuevos aparecen de inmediato en la página
-            <a routerLink="/manjares">Manjares</a>.
-          </p>
-        </div>
-
-        <div class="order-aside__card order-aside__card--dark" data-reveal appReveal style="--reveal-delay: 140ms">
-          <h2 class="order-aside__title">Panel</h2>
-          <a class="btn btn--invert" routerLink="/dashboard">Volver al dashboard</a>
-          <a class="btn btn--ghost" routerLink="/allUsers">Ver usuarios</a>
-        </div>
-      </aside>
-    </div>
+    <app-product-form (saved)="refreshCatalog()" />
   </div>
 </section>
 
 <section class="section section--tight section--tint" aria-labelledby="products-heading">
   <div class="container">
-    @if (deleteFeedback(); as message) {
+    @if (catalogFeedback(); as message) {
       <p class="admin-feedback form__status" [class.is-ok]="message.ok" [class.is-error]="!message.ok" role="status">{{ message.text }}</p>
     }
     <div class="price-table">
@@ -225,10 +46,15 @@
                   <td class="product-category">{{ product.category || 'Sin categoría' }}</td>
                   <td>{{ product.price | money }}</td>
                   <td>
-                    <button class="btn btn--danger btn--sm" type="button" [disabled]="!product._id || deletingId() !== null"
-                      [attr.aria-label]="'Eliminar producto ' + product.name" (click)="deleteProduct(product)">
-                      {{ deletingId() === product._id ? 'Eliminando…' : 'Eliminar producto' }}
-                    </button>
+                    <div class="product-actions">
+                      <button class="btn btn--danger btn--sm" type="button" [disabled]="!product._id || deletingId() !== null"
+                        [attr.aria-label]="'Eliminar producto ' + product.name" (click)="deleteProduct(product)">
+                        {{ deletingId() === product._id ? 'Eliminando…' : 'Eliminar producto' }}
+                      </button>
+                      <button class="btn btn--ghost btn--sm" type="button" aria-haspopup="dialog"
+                        [disabled]="!product._id || deletingId() !== null" [attr.aria-label]="'Modificar producto ' + product.name"
+                        (click)="openEditor(product, editor)">Modificar producto</button>
+                    </div>
                   </td>
                 </tr>
               }
@@ -239,3 +65,15 @@
     </div>
   </div>
 </section>
+
+<dialog #editor class="product-editor" aria-labelledby="edit-heading"
+  (cancel)="editorForm()?.sending() ? $event.preventDefault() : undefined" (close)="editingProduct.set(null)">
+  <div class="product-editor__head">
+    <h2 id="edit-heading" class="order-aside__title" tabindex="-1" autofocus>Modificar producto</h2>
+    <button class="btn btn--ghost btn--sm" type="button" [disabled]="editorForm()?.sending()"
+      (click)="editor.close()">Cancelar</button>
+  </div>
+  @if (editingProduct(); as product) {
+    <app-product-form #editorForm [product]="product" (saved)="onProductUpdated($event, editor)" />
+  }
+</dialog>

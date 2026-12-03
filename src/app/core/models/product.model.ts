@@ -37,7 +37,7 @@ export interface Product {
   /** Ingredientes / tags cortos */
   tags?: string[];
   /** Precio especial para domicilio (en Suba) */
-  homePrice?: number;
+  homePrice?: number | null;
 }
 
 /** Envoltorio estándar de las respuestas del backend Express */
