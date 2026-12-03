@@ -4,13 +4,6 @@ import { RouterLink } from '@angular/router';
 
 const WHATSAPP_NUMBER = '573209394803';
 
-/**
- * Página de Contacto.
- *
- * El formulario no consume un endpoint de correo (el backend no expone uno):
- * arma el mensaje y lo abre en WhatsApp, el mismo canal que usa el sitio
- * original. La validación sigue el patrón de la página de domicilios.
- */
 @Component({
   selector: 'app-contact',
   standalone: true,

@@ -1,7 +1,6 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { Product } from '../core/models/product.model';
 
-/** Línea del carrito (versión mínima del producto para persistir) */
 export interface CartItem {
   id: string;
   name: string;
@@ -12,24 +11,17 @@ export interface CartItem {
 
 const STORAGE_KEY = 'pasteles-carrito-v1';
 
-/**
- * Servicio de carrito — estado reactivo (signals) persistido en localStorage.
- *
- * No consume el backend: el pedido final se confirma por WhatsApp desde la
- * página del carrito (mismo flujo que el formulario de domicilios).
- */
 @Injectable({ providedIn: 'root' })
 export class CartService {
   private readonly _items = signal<CartItem[]>(CartService.readStorage());
 
-  /** Líneas del carrito */
+  
   readonly items = this._items.asReadonly();
-  /** Total de unidades */
+  
   readonly count = computed(() => this._items().reduce((n, item) => n + item.qty, 0));
-  /** Total a pagar */
+  
   readonly total = computed(() => this._items().reduce((sum, item) => sum + item.qty * item.price, 0));
 
-  /** Agrega un producto (o suma 1 unidad si ya existe) */
   add(product: Product, qty = 1): void {
     const id = product._id ?? product.name;
     this._items.update((items) => {
@@ -54,19 +46,19 @@ export class CartService {
     this.persist();
   }
 
-  /** Suma delta a la cantidad de una línea (-1 / +1) */
+  
   changeQty(id: string, delta: number): void {
     const current = this._items().find((item) => item.id === id);
     if (current) this.setQty(id, current.qty + delta);
   }
 
-  /** Elimina una línea */
+  
   remove(id: string): void {
     this._items.update((items) => items.filter((item) => item.id !== id));
     this.persist();
   }
 
-  /** Vacía el carrito */
+  
   clear(): void {
     this._items.set([]);
     this.persist();
@@ -80,9 +72,10 @@ export class CartService {
     }
   }
 
-  /** Lee el carrito guardado validando la forma de los datos */
   private static readStorage(): CartItem[] {
+
     try {
+
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return [];
       const parsed: unknown = JSON.parse(raw);
@@ -95,8 +88,11 @@ export class CartService {
           typeof (item as CartItem).price === 'number' &&
           typeof (item as CartItem).qty === 'number'
       );
+
     } catch {
+
       return [];
+
     }
   }
 }

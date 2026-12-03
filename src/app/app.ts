@@ -3,10 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { Header } from './components/header/header';
 import { Footer } from './components/footer/footer';
 
-/**
- * Shell de la aplicación.
- * Compone el layout compartido: header sticky + main (routed) + footer.
- */
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -14,4 +11,4 @@ import { Footer } from './components/footer/footer';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App { }

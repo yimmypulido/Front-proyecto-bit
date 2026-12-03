@@ -1,4 +1,4 @@
-<!-- ============================ PAGE HEADER ============================ -->
+
 <section class="page-head page-head--local">
   <div class="container">
     <p class="eyebrow">Contacto</p>
@@ -10,7 +10,7 @@
   </div>
 </section>
 
-<!-- ============================ FORM + INFO ============================ -->
+
 <section class="section">
   <div class="container">
     <div class="order-layout">
@@ -26,51 +26,30 @@
           <div class="form__row">
             <div class="field">
               <label class="field__label" for="name">Nombre completo</label>
-              <input
-                class="field__input"
-                [class.is-invalid]="showError('name')"
-                type="text"
-                id="name"
-                name="name"
-                formControlName="name"
-                placeholder="Tu nombre"
-                autocomplete="name"
-              />
+              <input class="field__input" [class.is-invalid]="showError('name')" type="text" id="name" name="name"
+                formControlName="name" placeholder="Tu nombre" autocomplete="name" />
               @if (showError('name')) {
-                <p class="field__error is-visible">Escribe tu nombre (mínimo 3 letras).</p>
+              <p class="field__error is-visible">Escribe tu nombre (mínimo 3 letras).</p>
               }
             </div>
 
             <div class="field">
               <label class="field__label" for="email">Correo electrónico</label>
-              <input
-                class="field__input"
-                [class.is-invalid]="showError('email')"
-                type="email"
-                id="email"
-                name="email"
-                formControlName="email"
-                placeholder="tucorreo@ejemplo.com"
-                autocomplete="email"
-              />
+              <input class="field__input" [class.is-invalid]="showError('email')" type="email" id="email" name="email"
+                formControlName="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" />
               @if (showError('email')) {
-                <p class="field__error is-visible">Escribe un correo válido.</p>
+              <p class="field__error is-visible">Escribe un correo válido.</p>
               }
             </div>
           </div>
 
           <div class="field">
             <label class="field__label" for="message">Mensaje</label>
-            <textarea
-              class="field__input field__input--area"
-              [class.is-invalid]="showError('message')"
-              id="message"
-              name="message"
-              formControlName="message"
-              placeholder="Cuéntanos qué necesitas (mínimo 10 letras)"
-            ></textarea>
+            <textarea class="field__input field__input--area" [class.is-invalid]="showError('message')" id="message"
+              name="message" formControlName="message"
+              placeholder="Cuéntanos qué necesitas (mínimo 10 letras)"></textarea>
             @if (showError('message')) {
-              <p class="field__error is-visible">Escribe un mensaje un poco más largo.</p>
+            <p class="field__error is-visible">Escribe un mensaje un poco más largo.</p>
             }
           </div>
 
@@ -79,14 +58,10 @@
           </button>
 
           @if (status() !== 'idle') {
-            <p
-              class="form__status is-visible"
-              [class.is-ok]="status() === 'ok'"
-              [class.is-error]="status() === 'error'"
-              role="status"
-            >
-              {{ statusMsg() }}
-            </p>
+          <p class="form__status is-visible" [class.is-ok]="status() === 'ok'" [class.is-error]="status() === 'error'"
+            role="status">
+            {{ statusMsg() }}
+          </p>
           }
         </form>
       </div>
@@ -96,7 +71,9 @@
           <h2 class="order-aside__title">Contacto directo</h2>
 
           <a class="order-aside__item" href="https://wa.me/573209394803" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#chat"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/iconos.svg#chat"></use>
+            </svg>
             <span>
               <strong>WhatsApp</strong>
               320 939 4803
@@ -104,7 +81,9 @@
           </a>
 
           <a class="order-aside__item" href="tel:+573138822655">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#phone"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/iconos.svg#phone"></use>
+            </svg>
             <span>
               <strong>Teléfono</strong>
               313 882 2655
@@ -112,7 +91,9 @@
           </a>
 
           <a class="order-aside__item" href="https://maps.app.goo.gl/SdjEdEZkmsSXYCFD8" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#pin"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/iconos.svg#pin"></use>
+            </svg>
             <span>
               <strong>Ubicación</strong>
               Calle 151b #103F-17, Turingia
@@ -146,11 +127,13 @@
   </div>
 </section>
 
-<!-- ============================ NOTA ============================ -->
+
 <section class="section section--tight">
   <div class="container">
     <aside class="notice" data-reveal appReveal>
-      <span class="notice__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#info"></use></svg></span>
+      <span class="notice__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false">
+          <use href="/img/iconos.svg#info"></use>
+        </svg></span>
       <div>
         <h2 class="notice__title">¿Ya sabes qué quieres?</h2>
         <p class="notice__text">

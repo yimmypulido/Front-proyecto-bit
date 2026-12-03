@@ -27,6 +27,7 @@ describe('Edición de productos del catálogo', () => {
   }
 
   beforeEach(async () => {
+    
     TestBed.configureTestingModule({
       imports: [CreateProduct],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -35,9 +36,11 @@ describe('Edición de productos del catálogo', () => {
     page = fixture.nativeElement;
     http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
-    http.expectOne('/api/products').flush({ ok: true, data: [
-      { ...product, _id: 'empanada', name: 'Empanada' }, product,
-    ] });
+    http.expectOne('/api/products').flush({
+      ok: true, data: [
+        { ...product, _id: 'empanada', name: 'Empanada' }, product,
+      ]
+    });
     await fixture.whenStable();
     dialog = page.querySelector('dialog')!;
     // jsdom no implementa los métodos nativos del diálogo.

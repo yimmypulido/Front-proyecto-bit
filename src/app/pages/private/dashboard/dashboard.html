@@ -1,4 +1,3 @@
-<!-- ============================ PAGE HEADER ============================ -->
 <section class="page-head page-head--panel">
   <div class="container">
     <p class="eyebrow">Panel privado</p>
@@ -9,12 +8,14 @@
   </div>
 </section>
 
-<!-- ============================ ACCESOS ============================ -->
+
 <section class="section section--tight">
   <div class="container">
     <div class="info-grid">
       <a class="info-card" routerLink="/createProducts" data-reveal appReveal>
-        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#plus"></use></svg></span>
+        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#plus"></use>
+          </svg></span>
         <h2 class="info-card__title">Crear producto</h2>
         <p class="info-card__text">
           Agrega un nuevo manjar al catálogo: nombre, precio, categoría e
@@ -23,7 +24,9 @@
       </a>
 
       <a class="info-card" routerLink="/allUsers" data-reveal appReveal style="--reveal-delay: 120ms">
-        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#people"></use></svg></span>
+        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#people"></use>
+          </svg></span>
         <h2 class="info-card__title">Ver usuarios</h2>
         <p class="info-card__text">
           Lista las cuentas registradas y revisa su rol (usuario o admin).
@@ -31,7 +34,9 @@
       </a>
 
       <a class="info-card" routerLink="/manjares" data-reveal appReveal style="--reveal-delay: 240ms">
-        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#bag"></use></svg></span>
+        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#bag"></use>
+          </svg></span>
         <h2 class="info-card__title">Catálogo público</h2>
         <p class="info-card__text">
           Consulta cómo ven los clientes la página de Manjares y sus filtros.
@@ -39,7 +44,9 @@
       </a>
 
       <a class="info-card" routerLink="/domicilios" data-reveal appReveal style="--reveal-delay: 360ms">
-        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#box"></use></svg></span>
+        <span class="info-card__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#box"></use>
+          </svg></span>
         <h2 class="info-card__title">Domicilios</h2>
         <p class="info-card__text">
           Revisa la lista de precios de Suba y el formulario de pedidos.
@@ -49,7 +56,7 @@
   </div>
 </section>
 
-<!-- ============================ RESUMEN ============================ -->
+
 <section class="section section--tight section--tint">
   <div class="container">
     <div class="section-head section-head--center">
@@ -67,9 +74,9 @@
         <span class="price-table__name">Productos en catálogo</span>
         <span class="price-table__value">
           @if (loading()) {
-            …
+          …
           } @else {
-            {{ productCount() }}
+          {{ productCount() }}
           }
         </span>
       </div>
@@ -77,9 +84,9 @@
         <span class="price-table__name">Usuarios registrados</span>
         <span class="price-table__value">
           @if (loading()) {
-            …
+          …
           } @else {
-            {{ userCount() }}
+          {{ userCount() }}
           }
         </span>
       </div>

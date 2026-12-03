@@ -3,12 +3,6 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CartService } from '../../services/cart-service';
 import { UserService } from '../../services/user-service';
 
-/**
- * Header compartido — replicado de Backend/index.html.
- * La navegación usa RouterLink en lugar de href a archivos .html.
- * Incluye el toggle del menú móvil (antes en initNav() de script.js)
- * y el contador de unidades del carrito (CartService).
- */
 @Component({
   selector: 'app-header',
   standalone: true,

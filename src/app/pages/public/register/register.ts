@@ -4,12 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { RevealDirective } from '../../../core/directives/reveal.directive';
 import { UserService } from '../../../services/user-service';
 
-/**
- * Página de Registro — POST /users del backend.
- *
- * La contraseña debe cumplir la expresión regular del esquema de Mongoose:
- * mínimo 8 caracteres con al menos una mayúscula, una minúscula y un número.
- */
+
 @Component({
   selector: 'app-register',
   standalone: true,
@@ -22,7 +17,6 @@ export class Register {
   private readonly router = inject(Router);
   private readonly userService = inject(UserService);
 
-  /** Misma regla que Backend/src/models/users.models.js */
   private static readonly PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
 
   readonly form: FormGroup = this.fb.group({
@@ -42,7 +36,7 @@ export class Register {
     return !!control && control.invalid && (control.touched || this.submitted());
   }
 
-  /** Las contraseñas no coinciden (se revisa al enviar o al tocar el campo) */
+
   showMismatch(): boolean {
     const confirm = this.form.get('confirmPassword');
     const invalid = this.form.value.password !== this.form.value.confirmPassword;

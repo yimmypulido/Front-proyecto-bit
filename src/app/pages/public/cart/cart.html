@@ -1,4 +1,4 @@
-<!-- ============================ PAGE HEADER ============================ -->
+
 <section class="page-head">
   <div class="container">
     <p class="eyebrow">Tu pedido</p>
@@ -10,91 +10,88 @@
   </div>
 </section>
 
-<!-- ============================ CONTENIDO ============================ -->
+
 <section class="section section--tight">
   <div class="container">
     @if (cart.items().length === 0) {
-      <div class="empty-state" data-reveal appReveal>
-        <div class="cart-empty-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#bag"></use></svg></div>
-        <h2>Tu carrito está vacío</h2>
-        <p>Elige tus manjares y aquí podrás ajustar las cantidades.</p>
-        <a class="btn btn--primary" routerLink="/manjares">Ver los manjares</a>
-      </div>
+    <div class="empty-state" data-reveal appReveal>
+      <div class="cart-empty-icon"><svg class="icon" aria-hidden="true" focusable="false">
+          <use href="/img/iconos.svg#bag"></use>
+        </svg></div>
+      <h2>Tu carrito está vacío</h2>
+      <p>Elige tus manjares y aquí podrás ajustar las cantidades.</p>
+      <a class="btn btn--primary" routerLink="/manjares">Ver los manjares</a>
+    </div>
     } @else {
-      <div class="order-layout">
-        <div class="cart-list" data-reveal appReveal>
-          @for (item of cart.items(); track item.id) {
-            <article class="cart-item">
-              <img class="cart-item__img" [src]="item.image" [alt]="item.name" />
+    <div class="order-layout">
+      <div class="cart-list" data-reveal appReveal>
+        @for (item of cart.items(); track item.id) {
+        <article class="cart-item">
+          <img class="cart-item__img" [src]="item.image" [alt]="item.name" />
 
-              <div class="cart-item__info">
-                <h2 class="cart-item__name">{{ item.name }}</h2>
-                <p class="cart-item__price">{{ item.price | money }} c/u</p>
-              </div>
-
-              <div class="cart-item__qty">
-                <button
-                  class="qty-btn"
-                  type="button"
-                  aria-label="Quitar una unidad"
-                  [disabled]="item.qty <= 1"
-                  (click)="decrease(item.id)"
-                >
-                  −
-                </button>
-                <span class="qty-btn__value">{{ item.qty }}</span>
-                <button class="qty-btn" type="button" aria-label="Agregar una unidad" (click)="increase(item.id)">
-                  +
-                </button>
-              </div>
-
-              <strong class="cart-item__subtotal">{{ item.price * item.qty | money }}</strong>
-
-              <button class="cart-item__remove" type="button" aria-label="Eliminar del carrito" (click)="remove(item.id)">
-                ✕
-              </button>
-            </article>
-          }
-
-          <div class="cart-list__actions">
-            <a class="btn btn--ghost btn--sm" routerLink="/manjares">Seguir comprando</a>
-            <button class="btn btn--ghost btn--sm" type="button" (click)="clear()">Vaciar carrito</button>
+          <div class="cart-item__info">
+            <h2 class="cart-item__name">{{ item.name }}</h2>
+            <p class="cart-item__price">{{ item.price | money }} c/u</p>
           </div>
+
+          <div class="cart-item__qty">
+            <button class="qty-btn" type="button" aria-label="Quitar una unidad" [disabled]="item.qty <= 1"
+              (click)="decrease(item.id)">
+              −
+            </button>
+            <span class="qty-btn__value">{{ item.qty }}</span>
+            <button class="qty-btn" type="button" aria-label="Agregar una unidad" (click)="increase(item.id)">
+              +
+            </button>
+          </div>
+
+          <strong class="cart-item__subtotal">{{ item.price * item.qty | money }}</strong>
+
+          <button class="cart-item__remove" type="button" aria-label="Eliminar del carrito" (click)="remove(item.id)">
+            ✕
+          </button>
+        </article>
+        }
+
+        <div class="cart-list__actions">
+          <a class="btn btn--ghost btn--sm" routerLink="/manjares">Seguir comprando</a>
+          <button class="btn btn--ghost btn--sm" type="button" (click)="clear()">Vaciar carrito</button>
+        </div>
+      </div>
+
+      <aside class="order-aside">
+        <div class="order-aside__card" data-reveal appReveal>
+          <h2 class="order-aside__title">Resumen</h2>
+
+          <div class="cart-summary">
+            <span>Unidades</span>
+            <strong>{{ cart.count() }}</strong>
+          </div>
+          <div class="cart-summary cart-summary--total">
+            <span>Total</span>
+            <strong>{{ cart.total() | money }}</strong>
+          </div>
+
+          <a class="btn btn--primary form__submit" [href]="waLink()" target="_blank" rel="noopener">
+            Confirmar pedido por WhatsApp
+          </a>
+
+          <p class="order-aside__note">
+            Te confirmamos disponibilidad y el valor del domicilio (solo en
+            Suba) antes de salir.
+          </p>
         </div>
 
-        <aside class="order-aside">
-          <div class="order-aside__card" data-reveal appReveal>
-            <h2 class="order-aside__title">Resumen</h2>
-
-            <div class="cart-summary">
-              <span>Unidades</span>
-              <strong>{{ cart.count() }}</strong>
-            </div>
-            <div class="cart-summary cart-summary--total">
-              <span>Total</span>
-              <strong>{{ cart.total() | money }}</strong>
-            </div>
-
-            <a class="btn btn--primary form__submit" [href]="waLink()" target="_blank" rel="noopener">
-              Confirmar pedido por WhatsApp
-            </a>
-
-            <p class="order-aside__note">
-              Te confirmamos disponibilidad y el valor del domicilio (solo en
-              Suba) antes de salir.
-            </p>
-          </div>
-
-          <div class="order-aside__card order-aside__card--dark" data-reveal appReveal style="--reveal-delay: 140ms">
-            <h2 class="order-aside__title">¿Prefieres domicilio?</h2>
-            <p class="order-aside__note">
-              En la página de domicilios eliges barrio, horario y dejas tu
-              dirección de entrega.
-            </p>
-            <a class="btn btn--invert" routerLink="/domicilios">Ver domicilios</a>
-          </div>
-        </aside>
-      </div>
+        <div class="order-aside__card order-aside__card--dark" data-reveal appReveal style="--reveal-delay: 140ms">
+          <h2 class="order-aside__title">¿Prefieres domicilio?</h2>
+          <p class="order-aside__note">
+            En la página de domicilios eliges barrio, horario y dejas tu
+            dirección de entrega.
+          </p>
+          <a class="btn btn--invert" routerLink="/domicilios">Ver domicilios</a>
+        </div>
+      </aside>
+    </div>
     }
   </div>
 </section>

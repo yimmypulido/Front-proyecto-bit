@@ -1,10 +1,4 @@
-/**
- * Modelo de producto — refleja el esquema de Mongoose del backend
- * (Backend/src/models/products.models.js).
- *
- * El backend expone: { ok, message, data } en sus respuestas.
- * Aquí modelamos tanto el item como el envoltorio de la respuesta.
- */
+
 
 export const PRODUCT_CATEGORIES = [
   { key: 'salado', label: 'Salados' },

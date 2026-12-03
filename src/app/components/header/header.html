@@ -12,38 +12,53 @@
 
     <nav class="nav__menu" id="navMenu" aria-label="Navegación principal" [class.is-open]="menuOpen()">
       <ul class="nav__list">
-        <li><a class="nav__link" routerLink="/" routerLinkActive="is-current" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" (click)="close()">Inicio</a></li>
-        <li><a class="nav__link" routerLink="/manjares" routerLinkActive="is-current" ariaCurrentWhenActive="page" (click)="close()">Manjares</a></li>
+        <li><a class="nav__link" routerLink="/" routerLinkActive="is-current" ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: true }" (click)="close()">Inicio</a></li>
+        <li><a class="nav__link" routerLink="/manjares" routerLinkActive="is-current" ariaCurrentWhenActive="page"
+            (click)="close()">Manjares</a></li>
         <li><a class="nav__link" routerLink="/" fragment="scrolly" (click)="close()">Nuestra empanada</a></li>
-        <li><a class="nav__link" routerLink="/domicilios" routerLinkActive="is-current" ariaCurrentWhenActive="page" (click)="close()">Domicilios</a></li>
-        <li><a class="nav__link" routerLink="/contact" routerLinkActive="is-current" ariaCurrentWhenActive="page" (click)="close()">Contacto</a></li>
+        <li><a class="nav__link" routerLink="/domicilios" routerLinkActive="is-current" ariaCurrentWhenActive="page"
+            (click)="close()">Domicilios</a></li>
+        <li><a class="nav__link" routerLink="/contact" routerLinkActive="is-current" ariaCurrentWhenActive="page"
+            (click)="close()">Contacto</a></li>
       </ul>
       <div class="nav__tools">
         @if (role() === 'admin') {
-          <a class="nav__tool" routerLink="/dashboard" routerLinkActive="is-current" ariaCurrentWhenActive="page" aria-label="Panel de la tienda" title="Panel de la tienda" (click)="close()">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#account"></use></svg><span class="nav__tool-text">Panel</span>
-          </a>
+        <a class="nav__tool" routerLink="/dashboard" routerLinkActive="is-current" ariaCurrentWhenActive="page"
+          aria-label="Panel de la tienda" title="Panel de la tienda" (click)="close()">
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#account"></use>
+          </svg><span class="nav__tool-text">Panel</span>
+        </a>
         }
         @if (role()) {
-          <button class="nav__link" type="button" [disabled]="signingOut()" (click)="logout()">
-            {{ signingOut() ? 'Cerrando…' : 'Cerrar sesión' }}
-          </button>
+        <button class="nav__link" type="button" [disabled]="signingOut()" (click)="logout()">
+          {{ signingOut() ? 'Cerrando…' : 'Cerrar sesión' }}
+        </button>
         } @else {
-          <a class="nav__tool" routerLink="/login" routerLinkActive="is-current" ariaCurrentWhenActive="page" aria-label="Ingresar" title="Ingresar" (click)="close()">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#account"></use></svg><span class="nav__tool-text">Ingresar</span>
-          </a>
+        <a class="nav__tool" routerLink="/login" routerLinkActive="is-current" ariaCurrentWhenActive="page"
+          aria-label="Ingresar" title="Ingresar" (click)="close()">
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#account"></use>
+          </svg><span class="nav__tool-text">Ingresar</span>
+        </a>
         }
-        <a class="nav__tool" routerLink="/cart" routerLinkActive="is-current" ariaCurrentWhenActive="page" [attr.aria-label]="'Carrito, ' + cart.count() + ' unidades'" title="Carrito" (click)="close()">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#bag"></use></svg><span class="nav__tool-text">Carrito</span>
+        <a class="nav__tool" routerLink="/cart" routerLinkActive="is-current" ariaCurrentWhenActive="page"
+          [attr.aria-label]="'Carrito, ' + cart.count() + ' unidades'" title="Carrito" (click)="close()">
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#bag"></use>
+          </svg><span class="nav__tool-text">Carrito</span>
           @if (cart.count() > 0) { <span class="nav__badge">{{ cart.count() }}</span> }
         </a>
         <a class="nav__cta" href="https://wa.me/573209394803" target="_blank" rel="noopener" (click)="close()">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#chat"></use></svg> Pedir ahora
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#chat"></use>
+          </svg> Pedir ahora
         </a>
       </div>
     </nav>
   </div>
   @if (logoutError()) {
-    <p class="container" role="alert">{{ logoutError() }}</p>
+  <p class="container" role="alert">{{ logoutError() }}</p>
   }
 </header>

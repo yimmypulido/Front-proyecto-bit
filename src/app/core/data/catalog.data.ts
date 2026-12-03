@@ -1,12 +1,6 @@
 import { Product } from '../models/product.model';
 
-/**
- * Catálogo de respaldo.
- *
- * El backend expone /products desde MongoDB, pero si la BD está vacía o no
- * responde, el front usa este catálogo local para mantener el diseño completo.
- * Los datos replican el HTML original del backend (html/productos.html).
- */
+
 export const FALLBACK_PRODUCTS: Product[] = [
   {
     _id: 'local-pastel-yuca',

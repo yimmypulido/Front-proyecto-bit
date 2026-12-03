@@ -21,9 +21,9 @@
           <li><a routerLink="/contact">Contacto</a></li>
           <li><a routerLink="/cart">Carrito</a></li>
           @if (role() === 'admin') {
-            <li><a routerLink="/dashboard">Panel de la tienda</a></li>
+          <li><a routerLink="/dashboard">Panel de la tienda</a></li>
           } @else if (!role()) {
-            <li><a routerLink="/login">Ingresar</a></li>
+          <li><a routerLink="/login">Ingresar</a></li>
           }
           <li><a routerLink="/" fragment="scrolly">Nuestra empanada</a></li>
         </ul>
@@ -33,15 +33,21 @@
         <h2 class="footer__title">Contáctanos</h2>
         <div class="footer__contact">
           <a href="https://wa.me/573209394803" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#chat"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/iconos.svg#chat"></use>
+            </svg>
             WhatsApp 320 939 4803
           </a>
           <a href="tel:+573138822655">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#phone"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/iconos.svg#phone"></use>
+            </svg>
             Teléfono 313 882 2655
           </a>
           <a href="https://maps.app.goo.gl/SdjEdEZkmsSXYCFD8" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#pin"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/iconos.svg#pin"></use>
+            </svg>
             Ver ubicación en el mapa
           </a>
         </div>
@@ -52,10 +58,14 @@
       <p>&copy; {{ year }} Pasteles de la Abuela · Suba, Bogotá</p>
       <div class="footer__social">
         <a href="https://wa.me/573209394803" target="_blank" rel="noopener" aria-label="WhatsApp">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#chat"></use></svg>
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#chat"></use>
+          </svg>
         </a>
         <a href="https://maps.app.goo.gl/SdjEdEZkmsSXYCFD8" target="_blank" rel="noopener" aria-label="Ubicación">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#pin"></use></svg>
+          <svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#pin"></use>
+          </svg>
         </a>
       </div>
     </div>

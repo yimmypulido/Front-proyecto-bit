@@ -4,18 +4,39 @@
   top: 0;
   z-index: 20;
 }
+
 .header {
   color: var(--cream);
   background: #201711;
   border-bottom: 1px solid #493726;
 }
-.header__inner, .nav__menu, .nav__list, .nav__tools, .nav__tool, .nav__cta {
+
+.header__inner,
+.nav__menu,
+.nav__list,
+.nav__tools,
+.nav__tool,
+.nav__cta {
   display: flex;
   align-items: center;
 }
-.header__inner { min-height: var(--header-h); justify-content: space-between; gap: 2rem; }
-.nav__menu { flex: 1; gap: clamp(1rem, 2vw, 3.8rem); }
-.nav__list { margin-inline: auto; gap: clamp(.8rem, 1.7vw, 2.8rem); }
+
+.header__inner {
+  min-height: var(--header-h);
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.nav__menu {
+  flex: 1;
+  gap: clamp(1rem, 2vw, 3.8rem);
+}
+
+.nav__list {
+  margin-inline: auto;
+  gap: clamp(.8rem, 1.7vw, 2.8rem);
+}
+
 .nav__link {
   position: relative;
   display: inline-block;
@@ -24,6 +45,7 @@
   font-size: 1.42rem;
   white-space: nowrap;
 }
+
 .nav__link::after {
   position: absolute;
   inset: auto 0 .55rem;
@@ -34,11 +56,34 @@
   transform-origin: left;
   transition: transform .25s ease;
 }
-.nav__link:hover, .nav__link.is-current, .nav__tool:hover, .nav__tool.is-current { color: var(--gold); }
-.nav__link:hover::after, .nav__link.is-current::after { transform: scaleX(1); }
-.nav__tools { gap: .4rem; }
-.nav__tool { width: 3.8rem; height: 4.4rem; justify-content: center; position: relative; }
-.nav__tool-text { display: none; }
+
+.nav__link:hover,
+.nav__link.is-current,
+.nav__tool:hover,
+.nav__tool.is-current {
+  color: var(--gold);
+}
+
+.nav__link:hover::after,
+.nav__link.is-current::after {
+  transform: scaleX(1);
+}
+
+.nav__tools {
+  gap: .4rem;
+}
+
+.nav__tool {
+  width: 3.8rem;
+  height: 4.4rem;
+  justify-content: center;
+  position: relative;
+}
+
+.nav__tool-text {
+  display: none;
+}
+
 .nav__badge {
   position: absolute;
   right: 0;
@@ -50,6 +95,7 @@
   font: 700 1.1rem/1.6rem var(--sans);
   text-align: center;
 }
+
 .nav__cta {
   margin-left: 1.4rem;
   gap: .8rem;
@@ -62,9 +108,21 @@
   white-space: nowrap;
   transition: background .2s, transform .2s;
 }
-.nav__cta:hover { background: #ffcc75; transform: translateY(-1px); }
-.nav__cta .icon { width: 1.65rem; height: 1.65rem; }
-.nav__toggle { display: none; }
+
+.nav__cta:hover {
+  background: #ffcc75;
+  transform: translateY(-1px);
+}
+
+.nav__cta .icon {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
+.nav__toggle {
+  display: none;
+}
+
 @media (max-width: 1000px) {
   .nav__toggle {
     display: grid;
@@ -73,10 +131,26 @@
     height: 44px;
     width: 44px;
   }
-  .nav__toggle span { width: 22px; height: 2px; background: var(--cream); transition: transform .2s, opacity .2s; }
-  .nav__toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
-  .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .nav__toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav__toggle span {
+    width: 22px;
+    height: 2px;
+    background: var(--cream);
+    transition: transform .2s, opacity .2s;
+  }
+
+  .nav__toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav__toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav__toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
   .nav__menu {
     position: absolute;
     inset: 100% 0 auto;
@@ -87,13 +161,48 @@
     background: #201711;
     box-shadow: var(--shadow-md);
   }
-  .nav__menu.is-open { display: block; animation: enter .25s var(--ease); }
-  .nav__list { display: grid; gap: 0; }
-  .nav__link { display: block; border-bottom: 1px solid #4e392c; font-size: 1.6rem; }
-  .nav__link::after { display: none; }
-  .nav__tools { gap: 1.6rem; flex-wrap: wrap; padding-top: 1.7rem; }
-  .nav__tool { width: auto; gap: .65rem; font-size: 1.4rem; }
-  .nav__tool-text { display: inline; }
-  .nav__badge { position: static; }
-  .nav__cta { margin-left: auto; }
+
+  .nav__menu.is-open {
+    display: block;
+    animation: enter .25s var(--ease);
+  }
+
+  .nav__list {
+    display: grid;
+    gap: 0;
+  }
+
+  .nav__link {
+    display: block;
+    border-bottom: 1px solid #4e392c;
+    font-size: 1.6rem;
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+
+  .nav__tools {
+    gap: 1.6rem;
+    flex-wrap: wrap;
+    padding-top: 1.7rem;
+  }
+
+  .nav__tool {
+    width: auto;
+    gap: .65rem;
+    font-size: 1.4rem;
+  }
+
+  .nav__tool-text {
+    display: inline;
+  }
+
+  .nav__badge {
+    position: static;
+  }
+
+  .nav__cta {
+    margin-left: auto;
+  }
 }

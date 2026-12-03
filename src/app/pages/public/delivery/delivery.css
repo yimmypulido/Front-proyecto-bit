@@ -1,5 +1,1 @@
-/* Domicilios — los estivos (.order-layout, .form, .field*, .chips, .chip,
-   .form__summary, .order-aside*, .schedule*) ya viven en el styles.css global
-   migrado desde Backend/css/domicilios.css.
-   La lógica del formulario (validación, total en vivo y envío a WhatsApp)
-   vive en delivery.component.ts. No se requiere CSS adicional aquí. */
+

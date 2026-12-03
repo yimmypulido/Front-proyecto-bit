@@ -45,24 +45,23 @@
 <section class="section section--tight section--tint">
   <div class="container">
     <div class="section-head section-head--center">
-      <p class="eyebrow">Precios especiales</p>
-      <h2 class="section-title">Lista de domicilio</h2>
+      <p class="eyebrow">Precios Especiales</p>
+      <h2 class="section-title">Lista De Precios De Contrata</h2>
       <p class="section-lead">
-        Estos precios son solo para entregas en Suba y rigen hasta agotar
-        inventario.
+        Estos precios son solo para las contratas en Suba.
       </p>
     </div>
 
     <div class="price-table" data-reveal appReveal>
       <div class="price-table__head">
         <h3 class="price-table__title">Productos</h3>
-        <span class="price-table__badge">Precio domicilio</span>
+        <span class="price-table__badge">Precio contrata</span>
       </div>
       @for (item of deliveryPrices; track item.name) {
-        <div class="price-table__row">
-          <span class="price-table__name">{{ item.name }}</span>
-          <span class="price-table__value">{{ item.homePrice | money }}</span>
-        </div>
+      <div class="price-table__row">
+        <span class="price-table__name">{{ item.name }}</span>
+        <span class="price-table__value">{{ item.homePrice | money }}</span>
+      </div>
       }
     </div>
   </div>
@@ -75,7 +74,7 @@
       <div class="order-form-wrap" data-reveal appReveal>
         <p class="eyebrow">Haz tu pedido</p>
         <h2 class="section-title">Arma tu pedido</h2>
-        <p class="section-lead" >
+        <p class="section-lead">
           Llena el formulario y te respondemos por WhatsApp para confirmar.
           También puedes llamarnos directo.
         </p>
@@ -84,53 +83,30 @@
           <div class="form__row">
             <div class="field">
               <label class="field__label" for="name">Nombre completo</label>
-              <input
-                class="field__input"
-                [class.is-invalid]="showError('name')"
-                type="text"
-                id="name"
-                name="name"
-                formControlName="name"
-                placeholder="Tu nombre"
-                autocomplete="name"
-              />
+              <input class="field__input" [class.is-invalid]="showError('name')" type="text" id="name" name="name"
+                formControlName="name" placeholder="Tu nombre" autocomplete="name" />
               @if (showError('name')) {
-                <p class="field__error is-visible">Escribe tu nombre (mínimo 3 letras).</p>
+              <p class="field__error is-visible">Escribe tu nombre (mínimo 3 letras).</p>
               }
             </div>
 
             <div class="field">
               <label class="field__label" for="phone">Teléfono</label>
-              <input
-                class="field__input"
-                [class.is-invalid]="showError('phone')"
-                type="tel"
-                id="phone"
-                name="phone"
-                formControlName="phone"
-                placeholder="300 000 0000"
-                autocomplete="tel"
-              />
+              <input class="field__input" [class.is-invalid]="showError('phone')" type="tel" id="phone" name="phone"
+                formControlName="phone" placeholder="300 000 0000" autocomplete="tel" />
               @if (showError('phone')) {
-                <p class="field__error is-visible">Escribe un teléfono válido (solo números).</p>
+              <p class="field__error is-visible">Escribe un teléfono válido (solo números).</p>
               }
             </div>
           </div>
 
           <div class="field">
             <label class="field__label" for="direccion">Dirección de entrega</label>
-            <input
-              class="field__input"
-              [class.is-invalid]="showError('direccion')"
-              type="text"
-              id="direccion"
-              name="direccion"
-              formControlName="direccion"
-              placeholder="Calle 100 #50-20, barrio, torre/apto"
-              autocomplete="street-address"
-            />
+            <input class="field__input" [class.is-invalid]="showError('direccion')" type="text" id="direccion"
+              name="direccion" formControlName="direccion" placeholder="Calle 100 #50-20, barrio, torre/apto"
+              autocomplete="street-address" />
             @if (showError('direccion')) {
-              <p class="field__error is-visible">Escribe la dirección completa donde te entregamos.</p>
+            <p class="field__error is-visible">Escribe la dirección completa donde te entregamos.</p>
             }
           </div>
 
@@ -138,10 +114,10 @@
             <legend class="field__label">Barrio</legend>
             <div class="chips">
               @for (b of barrios; track b.value) {
-                <label class="chip">
-                  <input type="radio" name="barrio" formControlName="barrio" [value]="b.value" />
-                  <span>{{ b.label }}</span>
-                </label>
+              <label class="chip">
+                <input type="radio" name="barrio" formControlName="barrio" [value]="b.value" />
+                <span>{{ b.label }}</span>
+              </label>
               }
             </div>
           </fieldset>
@@ -150,31 +126,23 @@
             <legend class="field__label">¿Qué te gustaría?</legend>
             <div class="chips">
               @for (p of orderProducts; track p.value) {
-                <label class="chip">
-                  <input
-                    type="checkbox"
-                    name="producto"
-                    [checked]="isProductSelected(p.value)"
-                    (change)="toggleProduct(p.value)"
-                  />
-                  <span>{{ p.value }} · {{ p.price | money }}</span>
-                </label>
+              <label class="chip">
+                <input type="checkbox" name="producto" [checked]="isProductSelected(p.value)"
+                  (change)="toggleProduct(p.value)" />
+                <span>{{ p.value }} · {{ p.price | money }}</span>
+              </label>
               }
             </div>
             @if (submitted() && selectedProducts().size === 0 && status() === 'error') {
-              <p class="field__error is-visible">Elige al menos un producto.</p>
+            <p class="field__error is-visible">Elige al menos un producto.</p>
             }
           </fieldset>
 
           <div class="field">
             <label class="field__label" for="comentarios">Notas del pedido</label>
-            <textarea
-              class="field__input field__input--area"
-              id="comentarios"
-              name="comentarios"
+            <textarea class="field__input field__input--area" id="comentarios" name="comentarios"
               formControlName="comentarios"
-              placeholder="Ej: 6 empanadas de carne, 1 pastel, entregar a las 10 am"
-            ></textarea>
+              placeholder="Ej: 6 empanadas de carne, 1 pastel, entregar a las 10 am"></textarea>
           </div>
 
           <div class="form__summary" aria-live="polite">
@@ -187,14 +155,10 @@
           </button>
 
           @if (status() !== 'idle') {
-            <p
-              class="form__status is-visible"
-              [class.is-ok]="status() === 'ok'"
-              [class.is-error]="status() === 'error'"
-              role="status"
-            >
-              {{ statusMsg() }}
-            </p>
+          <p class="form__status is-visible" [class.is-ok]="status() === 'ok'" [class.is-error]="status() === 'error'"
+            role="status">
+            {{ statusMsg() }}
+          </p>
           }
         </form>
       </div>
@@ -204,7 +168,9 @@
           <h2 class="order-aside__title">Contacto directo</h2>
 
           <a class="order-aside__item" href="https://wa.me/573209394803" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#chat"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/iconos.svg#chat"></use>
+            </svg>
             <span>
               <strong>WhatsApp</strong>
               320 939 4803
@@ -212,7 +178,9 @@
           </a>
 
           <a class="order-aside__item" href="tel:+573138822655">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#phone"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/iconos.svg#phone"></use>
+            </svg>
             <span>
               <strong>Teléfono</strong>
               313 882 2655
@@ -220,7 +188,9 @@
           </a>
 
           <a class="order-aside__item" href="https://maps.app.goo.gl/SdjEdEZkmsSXYCFD8" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#pin"></use></svg>
+            <svg class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/iconos.svg#pin"></use>
+            </svg>
             <span>
               <strong>Ubicación</strong>
               Calle 151b #103F-17, Turingia

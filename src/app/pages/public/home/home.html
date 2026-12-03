@@ -1,22 +1,33 @@
 <section class="hero" aria-labelledby="hero-title">
   <picture class="hero__photo">
     <source media="(max-width: 700px)" srcset="/img/portada-movil.jpg" />
-    <img src="/img/portada-suba.jpg" alt="Empanadas doradas con repulgue artesanal y relleno de carne" fetchpriority="high" />
+    <img src="/img/portada-suba.jpg" alt="Empanadas doradas con repulgue artesanal y relleno de carne"
+      fetchpriority="high" />
   </picture>
   <div class="container hero__inner">
     <div class="hero__copy">
       <p class="eyebrow">Cocina de barrio <span aria-hidden="true">/</span> Suba, Bogotá</p>
       <h1 id="hero-title">Sabor de abuela,<br /><em>hecho a mano.</em></h1>
-      <p class="hero__text">Empanadas, pasteles y arepas recién hechos en Turingia, con la receta de nuestra familia.</p>
+      <p class="hero__text">Empanadas, pasteles y arepas recién hechos en Turingia, con la receta de nuestra familia.
+      </p>
       <div class="hero__actions">
-        <a class="btn btn--primary" routerLink="/manjares">Explorar el menú <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#arrow"></use></svg></a>
-        <a class="btn btn--outline" routerLink="/domicilios"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#bag"></use></svg> Pedir a domicilio</a>
+        <a class="btn btn--primary" routerLink="/manjares">Explorar el menú <svg class="icon" aria-hidden="true"
+            focusable="false">
+            <use href="/img/iconos.svg#arrow"></use>
+          </svg></a>
+        <a class="btn btn--outline" routerLink="/domicilios"><svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#bag"></use>
+          </svg> Pedir a domicilio</a>
       </div>
-      <p class="hero__hours"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#clock"></use></svg> Lun. a sáb. <span aria-hidden="true">·</span> 7:30 a. m. a 12:00 p. m.</p>
+      <p class="hero__hours"><svg class="icon" aria-hidden="true" focusable="false">
+          <use href="/img/iconos.svg#clock"></use>
+        </svg> Lun. a sáb. <span aria-hidden="true">·</span> 7:30 a. m. a 12:00 p. m.</p>
     </div>
     <a class="hero__caption" routerLink="/" fragment="scrolly">
       <span>Conoce la receta</span><strong>La empanada de la casa</strong>
-      <i aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#diagonal"></use></svg></i>
+      <i aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false">
+          <use href="/img/iconos.svg#diagonal"></use>
+        </svg></i>
     </a>
   </div>
 </section>
@@ -24,11 +35,11 @@
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
     @for (copy of [0, 1]; track copy) {
-      <div class="marquee__item">
-        @for (name of ['Empanadas', 'Pasteles de yuca', 'Papa rellena', 'Arepas de huevo']; track name) {
-          <span>{{ name }}</span><i></i>
-        }
-      </div>
+    <div class="marquee__item">
+      @for (name of ['Empanadas', 'Pasteles de yuca', 'Papa rellena', 'Arepas de huevo']; track name) {
+      <span>{{ name }}</span><i></i>
+      }
+    </div>
     }
   </div>
 </div>
@@ -36,19 +47,28 @@
 <section class="section menu-preview" aria-labelledby="destacados">
   <div class="container">
     <div class="menu-preview__head">
-      <div><p class="eyebrow">Del mostrador</p><h2 class="section-title" id="destacados">Los más <em>pedidos</em></h2></div>
-      <a class="text-link" routerLink="/manjares">Ver todo el menú <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#arrow"></use></svg></a>
+      <div>
+        <p class="eyebrow">Del mostrador</p>
+        <h2 class="section-title" id="destacados">Los más <em>pedidos</em></h2>
+      </div>
+      <a class="text-link" routerLink="/manjares">Ver todo el menú <svg class="icon" aria-hidden="true"
+          focusable="false">
+          <use href="/img/iconos.svg#arrow"></use>
+        </svg></a>
     </div>
     <div class="dishes">
       @for (dish of highlights; track dish.name; let i = $index) {
-        <a class="dish" routerLink="/manjares" appReveal data-reveal [style.--reveal-delay]="i * 65 + 'ms'">
-          <div class="dish__media"><img [src]="dish.image" [alt]="dish.name" loading="lazy" /></div>
-          <div class="dish__body">
-            <h3>{{ dish.name }}</h3>
-            <p>{{ dish.description }}</p>
-            <div class="dish__foot"><strong>{{ dish.price | money }}</strong><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#diagonal"></use></svg></div>
-          </div>
-        </a>
+      <a class="dish" routerLink="/manjares" appReveal data-reveal [style.--reveal-delay]="i * 65 + 'ms'">
+        <div class="dish__media"><img [src]="dish.image" [alt]="dish.name" loading="lazy" /></div>
+        <div class="dish__body">
+          <h3>{{ dish.name }}</h3>
+          <p>{{ dish.description }}</p>
+          <div class="dish__foot"><strong>{{ dish.price | money }}</strong><svg class="icon" aria-hidden="true"
+              focusable="false">
+              <use href="/img/iconos.svg#diagonal"></use>
+            </svg></div>
+        </div>
+      </a>
       }
     </div>
   </div>
@@ -64,7 +84,8 @@
     <div class="scrolly" #scrolly>
       <div class="scrolly__stage">
         <figure class="scrolly__figure" #scrollyFigure>
-          <div class="recipe__art" role="img" aria-label="Empanada que se abre en dos y deja ver el relleno de carne, arroz y huevo">
+          <div class="recipe__art" role="img"
+            aria-label="Empanada que se abre en dos y deja ver el relleno de carne, arroz y huevo">
             <span class="recipe__shadow"></span>
             <div class="recipe__half recipe__half--left"></div>
             <div class="recipe__half recipe__half--right"></div>
@@ -76,17 +97,34 @@
       </div>
       <div class="scrolly__steps" #scrollySteps>
         <article class="scrolly__step"><span class="scrolly__index">01</span>
-          <div><h3>La masa</h3><p>Trigo, sal y agua tibia. Amasamos hasta que la masa queda suave y se deja estirar a mano.</p></div>
+          <div>
+            <h3>La masa</h3>
+            <p>Trigo, sal y agua tibia. Amasamos hasta que la masa queda suave y se deja estirar a mano.</p>
+          </div>
         </article>
         <article class="scrolly__step"><span class="scrolly__index">02</span>
-          <div><h3>El relleno</h3><p>Repartimos la carne molida, el arroz y el huevo sobre cada disco. Luego doblamos la masa y sellamos el borde.</p></div>
+          <div>
+            <h3>El relleno</h3>
+            <p>Repartimos la carne molida, el arroz y el huevo sobre cada disco. Luego doblamos la masa y sellamos el
+              borde.</p>
+          </div>
         </article>
         <article class="scrolly__step"><span class="scrolly__index">03</span>
-          <div><h3>El horno</h3><p>Horneamos por tandas. El borde toma color y la masa sale dorada, con ese crujido que se oye desde el mostrador.</p></div>
+          <div>
+            <h3>El horno</h3>
+            <p>Horneamos por tandas. El borde toma color y la masa sale dorada, con ese crujido que se oye desde el
+              mostrador.</p>
+          </div>
         </article>
         <article class="scrolly__step"><span class="scrolly__index">04</span>
-          <div><h3>A tu mesa</h3><p>Elige la de carne, la mixta o la de pollo. Pasa por Turingia o pídela a domicilio en Suba.</p>
-          <a class="text-link" href="https://wa.me/573209394803" target="_blank" rel="noopener">Pedir mi empanada <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#arrow"></use></svg></a></div>
+          <div>
+            <h3>A tu mesa</h3>
+            <p>Elige la de carne, la mixta o la de pollo. Pasa por Turingia o pídela a domicilio en Suba.</p>
+            <a class="text-link" href="https://wa.me/573209394803" target="_blank" rel="noopener">Pedir mi empanada <svg
+                class="icon" aria-hidden="true" focusable="false">
+                <use href="/img/iconos.svg#arrow"></use>
+              </svg></a>
+          </div>
         </article>
       </div>
     </div>
@@ -101,9 +139,30 @@
       <img class="visit__hen" src="/img/gallina-grabado.webp" width="390" height="356" loading="lazy" alt="" />
     </div>
     <dl class="visit__details">
-      <div><dt><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#pin"></use></svg> Dirección</dt><dd><a href="https://maps.app.goo.gl/SdjEdEZkmsSXYCFD8" target="_blank" rel="noopener">Calle 151b #103F-17 <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#diagonal"></use></svg></a><small>Barrio Turingia, Suba · Bogotá</small></dd></div>
-      <div><dt><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#clock"></use></svg> Horario</dt><dd>Lunes a sábado<small>7:30 a. m. a 12:00 p. m. · Domingo cerrado</small></dd></div>
-      <div><dt><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#chat"></use></svg> Domicilios</dt><dd><a href="https://wa.me/573209394803" target="_blank" rel="noopener">320 939 4803 <svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#diagonal"></use></svg></a><small>Pedidos por WhatsApp en Suba</small></dd></div>
+      <div>
+        <dt><svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#pin"></use>
+          </svg> Dirección</dt>
+        <dd><a href="https://maps.app.goo.gl/SdjEdEZkmsSXYCFD8" target="_blank" rel="noopener">Calle 151b #103F-17 <svg
+              class="icon" aria-hidden="true" focusable="false">
+              <use href="/img/iconos.svg#diagonal"></use>
+            </svg></a><small>Barrio Turingia, Suba · Bogotá</small></dd>
+      </div>
+      <div>
+        <dt><svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#clock"></use>
+          </svg> Horario</dt>
+        <dd>Lunes a sábado<small>7:30 a. m. a 12:00 p. m. · Domingo cerrado</small></dd>
+      </div>
+      <div>
+        <dt><svg class="icon" aria-hidden="true" focusable="false">
+            <use href="/img/iconos.svg#chat"></use>
+          </svg> Domicilios</dt>
+        <dd><a href="https://wa.me/573209394803" target="_blank" rel="noopener">320 939 4803 <svg class="icon"
+              aria-hidden="true" focusable="false">
+              <use href="/img/iconos.svg#diagonal"></use>
+            </svg></a><small>Pedidos por WhatsApp en Suba</small></dd>
+      </div>
     </dl>
   </div>
 </section>

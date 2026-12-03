@@ -16,14 +16,10 @@
   <div class="container">
     <div class="filters" role="group" aria-label="Filtrar por categoría">
       @for (f of filters; track f.key) {
-        <button
-          class="filter"
-          [class.is-active]="isActive(f.key)"
-          [attr.aria-pressed]="isActive(f.key)"
-          (click)="setFilter(f.key)"
-        >
-          {{ f.label }}
-        </button>
+      <button class="filter" [class.is-active]="isActive(f.key)" [attr.aria-pressed]="isActive(f.key)"
+        (click)="setFilter(f.key)">
+        {{ f.label }}
+      </button>
       }
     </div>
   </div>
@@ -33,75 +29,65 @@
 <section class="section section--tight section--tint">
   <div class="container">
     @if (loading()) {
-      <p class="empty-state">Cargando manjares…</p>
+    <p class="empty-state">Cargando manjares…</p>
     } @else {
-      <div class="card-grid" id="productGrid">
-        @for (product of visibleProducts(); track product._id || product.name; let i = $index) {
-          <article
-            class="card"
-            [attr.data-category]="product.category"
-            data-reveal
-            appReveal
-            [style.--reveal-delay]="(i % 2) * 100 + 'ms'"
-          >
-            <div class="card__media">
-              @if (product.badge) {
-                <span class="card__badge">{{ product.badge === '★ Star' ? 'De la casa' : product.badge }}</span>
+    <div class="card-grid" id="productGrid">
+      @for (product of visibleProducts(); track product._id || product.name; let i = $index) {
+      <article class="card" [attr.data-category]="product.category" data-reveal appReveal
+        [style.--reveal-delay]="(i % 2) * 100 + 'ms'">
+        <div class="card__media">
+          @if (product.badge) {
+          <span class="card__badge">{{ product.badge === '★ Star' ? 'De la casa' : product.badge }}</span>
+          }
+          <img [src]="product.image" [alt]="product.name" loading="lazy" />
+        </div>
+        <div class="card__body">
+          <div class="card__head">
+            <h2 class="card__title">{{ product.name }}</h2>
+            <p class="card__price">
+              {{ product.price | money }}<small>und.</small>
+            </p>
+          </div>
+          <p class="card__text">{{ product.description }}</p>
+
+          @if (product.tags?.length) {
+          <details class="card__details">
+            <summary>Ver ingredientes</summary>
+            <div class="card__tags">
+              @for (tag of product.tags; track tag) {
+              <span class="tag">{{ tag }}</span>
               }
-              <img [src]="product.image" [alt]="product.name" loading="lazy" />
             </div>
-            <div class="card__body">
-              <div class="card__head">
-                <h2 class="card__title">{{ product.name }}</h2>
-                <p class="card__price">
-                  {{ product.price | money }}<small>und.</small>
-                </p>
-              </div>
-              <p class="card__text">{{ product.description }}</p>
+          </details>
+          }
 
-              @if (product.tags?.length) {
-                <details class="card__details">
-                  <summary>Ver ingredientes</summary>
-                  <div class="card__tags">
-                  @for (tag of product.tags; track tag) {
-                    <span class="tag">{{ tag }}</span>
-                  }
-                  </div>
-                </details>
+          <div class="card__footer">
+            <span class="card__note">
+              @if (product.homePrice) {
+              {{ product.homePrice | money }} en domicilio
+              } @else {
+              Pide por WhatsApp
               }
-
-              <div class="card__footer">
-                <span class="card__note">
-                  @if (product.homePrice) {
-                    {{ product.homePrice | money }} en domicilio
-                  } @else {
-                    Pide por WhatsApp
-                  }
-                </span>
-                <span class="card__actions">
-                  <button class="btn btn--ghost btn--sm" type="button" (click)="addToCart(product)">
-                    {{ isAdded(product) ? '✓ Agregado' : '+ Carrito' }}
-                  </button>
-                  <a
-                    class="btn btn--primary btn--sm"
-                    [href]="waLink(product.name)"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    Pedir
-                  </a>
-                </span>
-              </div>
-            </div>
-          </article>
-        }
-      </div>
-
-      @if (visibleProducts().length === 0) {
-        <p class="empty-state" id="emptyState">
-          No hay productos en esa categoría por ahora.
-        </p>
+            </span>
+            <span class="card__actions">
+              <button class="btn btn--ghost btn--sm" type="button" (click)="addToCart(product)">
+                {{ isAdded(product) ? '✓ Agregado' : '+ Carrito' }}
+              </button>
+              <a class="btn btn--primary btn--sm" [href]="waLink(product.name)" target="_blank" rel="noopener">
+                Pedir
+              </a>
+            </span>
+          </div>
+        </div>
+      </article>
       }
+    </div>
+
+    @if (visibleProducts().length === 0) {
+    <p class="empty-state" id="emptyState">
+      No hay productos en esa categoría por ahora.
+    </p>
+    }
     }
   </div>
 </section>
@@ -110,7 +96,9 @@
 <section class="section section--tight">
   <div class="container">
     <aside class="notice" data-reveal appReveal>
-      <span class="notice__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/iconos.svg#info"></use></svg></span>
+      <span class="notice__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false">
+          <use href="/img/iconos.svg#info"></use>
+        </svg></span>
       <div>
         <h2 class="notice__title">Precios y disponibilidad</h2>
         <p class="notice__text">

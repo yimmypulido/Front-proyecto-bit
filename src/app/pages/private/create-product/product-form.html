@@ -3,52 +3,30 @@
     <form #formElement class="form" [formGroup]="form" (ngSubmit)="onSubmit(formElement)" novalidate>
       <div class="field">
         <label class="field__label" [for]="fieldPrefix() + 'name'">Nombre *</label>
-        <input
-          class="field__input"
-          [class.is-invalid]="showError('name')"
-          type="text"
-          [id]="fieldPrefix() + 'name'"
-          name="name"
-          formControlName="name"
-          placeholder="Ej: Pastel de yuca"
-        />
+        <input class="field__input" [class.is-invalid]="showError('name')" type="text" [id]="fieldPrefix() + 'name'"
+          name="name" formControlName="name" placeholder="Ej: Pastel de yuca" />
         @if (showError('name')) {
-          <p class="field__error is-visible">Escribe el nombre del producto (mínimo 3 letras).</p>
+        <p class="field__error is-visible">Escribe el nombre del producto (mínimo 3 letras).</p>
         }
       </div>
 
       <div class="form__row">
         <div class="field">
           <label class="field__label" [for]="fieldPrefix() + 'price'">Precio en mostrador *</label>
-          <input
-            class="field__input"
-            [class.is-invalid]="showError('price')"
-            type="number"
-            [id]="fieldPrefix() + 'price'"
-            name="price"
-            formControlName="price"
-            placeholder="3000"
-            min="100"
-          />
+          <input class="field__input" [class.is-invalid]="showError('price')" type="number"
+            [id]="fieldPrefix() + 'price'" name="price" formControlName="price" placeholder="3000" min="100" />
           @if (showError('price')) {
-            <p class="field__error is-visible">Ingresa un precio válido (mínimo 100).</p>
+          <p class="field__error is-visible">Ingresa un precio válido (mínimo 100).</p>
           }
         </div>
 
         <div class="field">
-          <label class="field__label" [for]="fieldPrefix() + 'homePrice'">Precio a domicilio</label>
-          <input
-            class="field__input"
-            [class.is-invalid]="showError('homePrice')"
-            type="number"
-            [id]="fieldPrefix() + 'homePrice'"
-            name="homePrice"
-            formControlName="homePrice"
-            placeholder="2700 (opcional)"
-            min="0"
-          />
+          <label class="field__label" [for]="fieldPrefix() + 'homePrice'">Precio de contrata</label>
+          <input class="field__input" [class.is-invalid]="showError('homePrice')" type="number"
+            [id]="fieldPrefix() + 'homePrice'" name="homePrice" formControlName="homePrice"
+            placeholder="2700 (opcional)" min="0" />
           @if (showError('homePrice')) {
-            <p class="field__error is-visible">El precio de domicilio no puede ser negativo.</p>
+          <p class="field__error is-visible">El precio de contrata no puede ser negativo.</p>
           }
         </div>
       </div>
@@ -57,72 +35,48 @@
         <legend class="field__label">Categoría *</legend>
         <div class="chips">
           @for (c of categories; track c.key) {
-            <label class="chip">
-              <input type="radio" name="category" formControlName="category" [value]="c.key" />
-              <span>{{ c.label }}</span>
-            </label>
+          <label class="chip">
+            <input type="radio" name="category" formControlName="category" [value]="c.key" />
+            <span>{{ c.label }}</span>
+          </label>
           }
         </div>
         @if (showError('category')) {
-          <p class="field__error is-visible">Selecciona una categoría.</p>
+        <p class="field__error is-visible">Selecciona una categoría.</p>
         }
       </fieldset>
 
       <div class="form__row">
         <div class="field">
           <label class="field__label" [for]="fieldPrefix() + 'image'">Imagen *</label>
-          <input
-            class="field__input"
-            [class.is-invalid]="showError('image')"
-            type="text"
-            [id]="fieldPrefix() + 'image'"
-            name="image"
-            formControlName="image"
-            placeholder="/img/pasteles.png o https://…"
-          />
+          <input class="field__input" [class.is-invalid]="showError('image')" type="text" [id]="fieldPrefix() + 'image'"
+            name="image" formControlName="image" placeholder="/img/pasteles.png o https://…" />
           @if (showError('image')) {
-            <p class="field__error is-visible">Usa una ruta (/img/…) o una URL https://.</p>
+          <p class="field__error is-visible">Usa una ruta (/img/…) o una URL https://.</p>
           }
         </div>
 
         <div class="field">
           <label class="field__label" [for]="fieldPrefix() + 'badge'">Etiqueta destacada</label>
-          <input
-            class="field__input"
-            type="text"
-            [id]="fieldPrefix() + 'badge'"
-            name="badge"
-            formControlName="badge"
-            placeholder="Ej: Favorito (opcional)"
-          />
+          <input class="field__input" type="text" [id]="fieldPrefix() + 'badge'" name="badge" formControlName="badge"
+            placeholder="Ej: Favorito (opcional)" />
         </div>
       </div>
 
       <div class="field">
         <label class="field__label" [for]="fieldPrefix() + 'description'">Descripción *</label>
-        <textarea
-          class="field__input field__input--area"
-          [class.is-invalid]="showError('description')"
-          [id]="fieldPrefix() + 'description'"
-          name="description"
-          formControlName="description"
-          placeholder="Cuéntale al cliente qué lleva y por qué está bueno"
-        ></textarea>
+        <textarea class="field__input field__input--area" [class.is-invalid]="showError('description')"
+          [id]="fieldPrefix() + 'description'" name="description" formControlName="description"
+          placeholder="Cuéntale al cliente qué lleva y por qué está bueno"></textarea>
         @if (showError('description')) {
-          <p class="field__error is-visible">Escribe una descripción de al menos 10 letras.</p>
+        <p class="field__error is-visible">Escribe una descripción de al menos 10 letras.</p>
         }
       </div>
 
       <div class="field">
         <label class="field__label" [for]="fieldPrefix() + 'tags'">Ingredientes</label>
-        <input
-          class="field__input"
-          type="text"
-          [id]="fieldPrefix() + 'tags'"
-          name="tags"
-          formControlName="tags"
-          placeholder="Yuca, Carne, Huevo (separadas por coma)"
-        />
+        <input class="field__input" type="text" [id]="fieldPrefix() + 'tags'" name="tags" formControlName="tags"
+          placeholder="Yuca, Carne, Huevo (separadas por coma)" />
       </div>
 
       <button class="btn btn--primary form__submit" type="submit" [disabled]="sending()">
@@ -130,14 +84,9 @@
       </button>
 
       @if (feedback(); as message) {
-        <p
-          class="form__status is-visible"
-          [class.is-ok]="message.ok"
-          [class.is-error]="!message.ok"
-          role="status"
-        >
-          {{ message.text }}
-        </p>
+      <p class="form__status is-visible" [class.is-ok]="message.ok" [class.is-error]="!message.ok" role="status">
+        {{ message.text }}
+      </p>
       }
     </form>
   </div>
@@ -148,9 +97,9 @@
 
       <div class="preview">
         @if (form.controls.image.value) {
-          <img class="preview__img" [src]="form.controls.image.value" alt="" />
+        <img class="preview__img" [src]="form.controls.image.value" alt="" />
         } @else {
-          <div class="preview__placeholder">Sin imagen</div>
+        <div class="preview__placeholder">Sin imagen</div>
         }
         <div class="preview__body">
           <div class="cart-summary">
@@ -163,25 +112,26 @@
           </div>
           <div class="cart-summary">
             <span>Domicilio</span>
-            <strong>{{ form.controls.homePrice.value !== null ? (form.controls.homePrice.value | money) : '—' }}</strong>
+            <strong>{{ form.controls.homePrice.value !== null ? (form.controls.homePrice.value | money) : '—'
+              }}</strong>
           </div>
         </div>
       </div>
 
       @if (!product()) {
-        <p class="order-aside__note">
-          Los productos nuevos aparecen de inmediato en la página
-          <a routerLink="/manjares">Manjares</a>.
-        </p>
+      <p class="order-aside__note">
+        Los productos nuevos aparecen de inmediato en la página
+        <a routerLink="/manjares">Manjares</a>.
+      </p>
       }
     </div>
 
     @if (!product()) {
-      <div class="order-aside__card order-aside__card--dark" data-reveal appReveal style="--reveal-delay: 140ms">
-        <h2 class="order-aside__title">Panel</h2>
-        <a class="btn btn--invert" routerLink="/dashboard">Volver al dashboard</a>
-        <a class="btn btn--ghost" routerLink="/allUsers">Ver usuarios</a>
-      </div>
+    <div class="order-aside__card order-aside__card--dark" data-reveal appReveal style="--reveal-delay: 140ms">
+      <h2 class="order-aside__title">Panel</h2>
+      <a class="btn btn--invert" routerLink="/dashboard">Volver al dashboard</a>
+      <a class="btn btn--ghost" routerLink="/allUsers">Ver usuarios</a>
+    </div>
     }
   </aside>
 </div>

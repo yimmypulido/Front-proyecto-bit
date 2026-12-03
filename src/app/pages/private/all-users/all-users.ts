@@ -21,6 +21,7 @@ export class AllUsers {
   readonly feedback = signal<{ ok: boolean; text: string } | null>(null);
 
   changeRole(user: User): void {
+    
     if (!user._id || this.saving()) return;
     const role = user.role === 'admin' ? 'user' : 'admin';
     const label = role === 'admin' ? 'administrador' : 'usuario';
@@ -40,22 +41,32 @@ export class AllUsers {
   }
 
   private save(request: Observable<boolean>, success: string, failure: string): void {
+
     this.saving.set(true);
     this.feedback.set(null);
     request.pipe(
       switchMap((ok) => {
+
         this.feedback.set({ ok, text: ok ? success : failure });
         // El administrador también puede modificar su propia cuenta.
         return ok ? this.userService.refreshSession() : EMPTY;
+
       }),
+
       takeUntilDestroyed(this.destroyRef),
       finalize(() => this.saving.set(false))
     ).subscribe((role) => {
+
       if (role === 'admin') {
+
         this.users.reload();
+
       } else {
+
         void this.router.navigateByUrl(role ? '/manjares' : '/login', { replaceUrl: true });
+
       }
+
     });
   }
 }

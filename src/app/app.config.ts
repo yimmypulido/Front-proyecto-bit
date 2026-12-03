@@ -6,11 +6,11 @@ import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       routes,
       withInMemoryScrolling({
-        // Restaura y hace scroll a anclas (#scrolly) al navegar entre páginas
         scrollPositionRestoration: 'enabled',
         anchorScrolling: 'enabled',
       })

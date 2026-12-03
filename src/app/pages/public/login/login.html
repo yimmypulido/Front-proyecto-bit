@@ -4,59 +4,40 @@
     <p class="eyebrow">Bienvenido</p>
     <h1 class="section-title">Ingresar</h1>
     <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-        <div class="field">
-          <label class="field__label" for="email">Correo electrónico</label>
-          <input
-            class="field__input"
-            [class.is-invalid]="showError('email')"
-            type="email"
-            id="email"
-            name="email"
-            formControlName="email"
-            placeholder="tucorreo@ejemplo.com"
-            autocomplete="email"
-          />
-          @if (showError('email')) {
-            <p class="field__error is-visible">Escribe un correo válido.</p>
-          }
-        </div>
-
-        <div class="field">
-          <label class="field__label" for="password">Contraseña</label>
-          <input
-            class="field__input"
-            [class.is-invalid]="showError('password')"
-            type="password"
-            id="password"
-            name="password"
-            formControlName="password"
-            placeholder="Mínimo 8 caracteres"
-            autocomplete="current-password"
-          />
-          @if (showError('password')) {
-            <p class="field__error is-visible">La contraseña tiene al menos 8 caracteres.</p>
-          }
-        </div>
-
-        <button class="btn btn--primary form__submit" type="submit" [disabled]="sending()">
-          {{ sending() ? 'Ingresando…' : 'Ingresar' }}
-        </button>
-
-        @if (status() !== 'idle') {
-          <p
-            class="form__status is-visible"
-            [class.is-ok]="status() === 'ok'"
-            [class.is-error]="status() === 'error'"
-            role="status"
-          >
-            {{ statusMsg() }}
-          </p>
+      <div class="field">
+        <label class="field__label" for="email">Correo electrónico</label>
+        <input class="field__input" [class.is-invalid]="showError('email')" type="email" id="email" name="email"
+          formControlName="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" />
+        @if (showError('email')) {
+        <p class="field__error is-visible">Escribe un correo válido.</p>
         }
-      </form>
+      </div>
 
-      <p class="auth__links">
-        ¿No tienes cuenta?
-        <a routerLink="/register">Créala aquí</a>
+      <div class="field">
+        <label class="field__label" for="password">Contraseña</label>
+        <input class="field__input" [class.is-invalid]="showError('password')" type="password" id="password"
+          name="password" formControlName="password" placeholder="Mínimo 8 caracteres"
+          autocomplete="current-password" />
+        @if (showError('password')) {
+        <p class="field__error is-visible">La contraseña tiene al menos 8 caracteres.</p>
+        }
+      </div>
+
+      <button class="btn btn--primary form__submit" type="submit" [disabled]="sending()">
+        {{ sending() ? 'Ingresando…' : 'Ingresar' }}
+      </button>
+
+      @if (status() !== 'idle') {
+      <p class="form__status is-visible" [class.is-ok]="status() === 'ok'" [class.is-error]="status() === 'error'"
+        role="status">
+        {{ statusMsg() }}
       </p>
+      }
+    </form>
+
+    <p class="auth__links">
+      ¿No tienes cuenta?
+      <a routerLink="/register">Créala aquí</a>
+    </p>
   </div>
 </section>

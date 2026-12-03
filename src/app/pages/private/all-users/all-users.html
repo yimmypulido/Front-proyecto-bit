@@ -1,4 +1,3 @@
-<!-- ============================ PAGE HEADER ============================ -->
 <section class="page-head page-head--panel">
   <div class="container">
     <p class="eyebrow">Panel privado</p>
@@ -9,49 +8,59 @@
   </div>
 </section>
 
-<!-- ============================ LISTA ============================ -->
+
 <section class="section section--tight">
   <div class="container">
     @if (feedback(); as message) {
-      <p class="admin-feedback form__status" [class.is-ok]="message.ok" [class.is-error]="!message.ok" role="status">{{ message.text }}</p>
+    <p class="admin-feedback form__status" [class.is-ok]="message.ok" [class.is-error]="!message.ok" role="status">{{
+      message.text }}</p>
     }
     @if (users.isLoading()) {
-      <p class="empty-state">Cargando usuarios…</p>
+    <p class="empty-state">Cargando usuarios…</p>
     } @else if (users.error()) {
-      <div class="empty-state">
-        <p role="alert">No se pudo cargar la lista de usuarios.</p>
-        <button class="btn btn--ghost btn--sm" type="button" (click)="users.reload()">Reintentar</button>
-      </div>
+    <div class="empty-state">
+      <p role="alert">No se pudo cargar la lista de usuarios.</p>
+      <button class="btn btn--ghost btn--sm" type="button" (click)="users.reload()">Reintentar</button>
+    </div>
     } @else if (users.value().length === 0) {
-      <p class="empty-state">Aún no hay usuarios registrados.</p>
+    <p class="empty-state">Aún no hay usuarios registrados.</p>
     } @else {
-      <div class="price-table">
-        <div class="price-table__head">
-          <h2 class="price-table__title" id="users-heading">Cuentas registradas ({{ users.value().length }})</h2>
-        </div>
-        <div class="admin-table-scroll">
-          <table class="admin-table" aria-labelledby="users-heading">
-            <thead><tr><th scope="col">Cuenta</th><th scope="col">Rol actual</th><th scope="col">Acciones</th></tr></thead>
-            <tbody>
-              @for (user of users.value(); track user._id || user.email) {
-                <tr>
-                  <th scope="row">{{ user.name }}<span class="account-email">{{ user.email }}</span></th>
-                  <td><span class="user-role" [class.user-role--admin]="user.role === 'admin'">{{ user.role === 'admin' ? 'Administrador' : 'Usuario' }}</span></td>
-                  <td>
-                    <div class="account-actions">
-                      <button class="btn btn--ghost btn--sm" type="button" [disabled]="!user._id || saving()" (click)="changeRole(user)">
-                        {{ user.role === 'admin' ? 'Cambiar a usuario' : 'Hacer administrador' }}
-                      </button>
-                      <button class="btn btn--danger btn--sm" type="button" [disabled]="!user._id || saving()" (click)="deleteUser(user)"
-                        [attr.aria-label]="'Eliminar usuario ' + user.email">Eliminar usuario</button>
-                    </div>
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+    <div class="price-table">
+      <div class="price-table__head">
+        <h2 class="price-table__title" id="users-heading">Cuentas registradas ({{ users.value().length }})</h2>
       </div>
+      <div class="admin-table-scroll">
+        <table class="admin-table" aria-labelledby="users-heading">
+          <thead>
+            <tr>
+              <th scope="col">Cuenta</th>
+              <th scope="col">Rol actual</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users.value(); track user._id || user.email) {
+            <tr>
+              <th scope="row">{{ user.name }}<span class="account-email">{{ user.email }}</span></th>
+              <td><span class="user-role" [class.user-role--admin]="user.role === 'admin'">{{ user.role === 'admin' ?
+                  'Administrador' : 'Usuario' }}</span></td>
+              <td>
+                <div class="account-actions">
+                  <button class="btn btn--ghost btn--sm" type="button" [disabled]="!user._id || saving()"
+                    (click)="changeRole(user)">
+                    {{ user.role === 'admin' ? 'Cambiar a usuario' : 'Hacer administrador' }}
+                  </button>
+                  <button class="btn btn--danger btn--sm" type="button" [disabled]="!user._id || saving()"
+                    (click)="deleteUser(user)" [attr.aria-label]="'Eliminar usuario ' + user.email">Eliminar
+                    usuario</button>
+                </div>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
     }
   </div>
 </section>
