@@ -1,4 +1,4 @@
-<!-- ============================ PAGE HEADER ============================ -->
+
 <section class="page-head">
   <div class="container">
     <p class="eyebrow">Domicilios</p>
@@ -10,7 +10,7 @@
   </div>
 </section>
 
-<!-- ============================ PASOS ============================ -->
+
 <section class="section section--tight">
   <div class="container">
     <div class="process">
@@ -41,7 +41,7 @@
   </div>
 </section>
 
-<!-- ============================ PRECIOS DOMICILIO ============================ -->
+
 <section class="section section--tight section--tint">
   <div class="container">
     <div class="section-head section-head--center">
@@ -57,17 +57,27 @@
         <h3 class="price-table__title">Productos</h3>
         <span class="price-table__badge">Precio contrata</span>
       </div>
-      @for (item of deliveryPrices; track item.name) {
-      <div class="price-table__row">
-        <span class="price-table__name">{{ item.name }}</span>
-        <span class="price-table__value">{{ item.homePrice | money }}</span>
+      @if (contractPrices.error()) {
+      <div class="empty-state">
+        <p role="alert">No se pudieron cargar los precios de contrata.</p>
+        <button class="btn btn--ghost btn--sm" type="button" (click)="contractPrices.reload()">Reintentar</button>
       </div>
+      } @else if (contractPrices.status() === 'loading') {
+      <p class="empty-state" role="status">Cargando precios de contrata…</p>
+      } @else {
+      @for (product of contractPrices.value(); track product._id || product.name) {
+      <div class="price-table__row">
+        <span class="price-table__name">{{ product.name }}</span>
+        <span class="price-table__value">{{ product.homePrice | money }}</span>
+      </div>
+      } @empty {
+      <p class="empty-state">Aún no hay productos con precio de contrata.</p>
+      }
       }
     </div>
   </div>
 </section>
 
-<!-- ============================ FORM + INFO ============================ -->
 <section class="section">
   <div class="container">
     <div class="order-layout">

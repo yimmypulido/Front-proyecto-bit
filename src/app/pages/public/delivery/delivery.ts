@@ -1,8 +1,10 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { fromEvent, interval, map, merge } from 'rxjs';
 import { RevealDirective } from '../../../core/directives/reveal.directive';
 import { MoneyPipe } from '../../../core/pipes/money.pipe';
-import { DELIVERY_PRICES } from '../../../core/data/catalog.data';
+import { ProductService } from '../../../services/product-service';
 
 interface Barrio {
   value: string;
@@ -16,13 +18,7 @@ interface OrderProduct {
 
 const WHATSAPP_NUMBER = '573209394803';
 
-/**
- * Página de Domicilios — replicada de Backend/html/domicilios.html.
- *
- * El formulario reemplaza al módulo initOrderForm() de Backend/js/script.js:
- * arma un mensaje de WhatsApp con el pedido y lo abre. Incluye validación en
- * vivo, chips de barrio/producto y el total estimado en tiempo real.
- */
+
 @Component({
   selector: 'app-delivery',
   standalone: true,
@@ -32,8 +28,14 @@ const WHATSAPP_NUMBER = '573209394803';
 })
 export class Delivery implements OnInit {
   private readonly fb = inject(FormBuilder);
+  private readonly productService = inject(ProductService);
 
-  readonly deliveryPrices = DELIVERY_PRICES;
+  readonly contractPrices = rxResource({
+    stream: () => this.productService.getProducts().pipe(
+      map((products) => products.filter((product) => product.homePrice != null)),
+    ),
+    defaultValue: [],
+  });
 
   readonly barrios: Barrio[] = [
     { value: 'Turingia', label: 'Turingia' },
@@ -57,6 +59,12 @@ export class Delivery implements OnInit {
   readonly submitted = signal(false);
 
   constructor() {
+    merge(fromEvent(document, 'visibilitychange'), interval(30_000))
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => {
+        if (!document.hidden) this.contractPrices.reload();
+      });
+
     this.form = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(3)]],
       phone: ['', [Validators.required, Validators.pattern(/^[0-9\s+-]{7,15}$/)]],
@@ -67,14 +75,14 @@ export class Delivery implements OnInit {
   }
 
   ngOnInit(): void {
-    // Los checkboxes de producto no forman parte del FormGroup; se manejan
-    // con un Set para poder calcular el total en vivo.
+
     this.form.valueChanges.subscribe(() => {
       if (this.status() !== 'idle') this.status.set('idle');
+
     });
   }
 
-  /** Total estimado sumando los productos marcados. */
+
   total = computed(() => {
     let sum = 0;
     for (const p of this.orderProducts) {
@@ -100,7 +108,7 @@ export class Delivery implements OnInit {
     return this.selected().has(value);
   }
 
-  /** Muestra el error de un campo solo tras intentar enviar. */
+
   showError(controlName: string): boolean {
     const control = this.form.get(controlName);
     return !!control && control.invalid && (control.touched || this.submitted());
